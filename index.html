@@ -350,6 +350,24 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 @keyframes recp{50%{opacity:.25;transform:scale(.7)}}
 .recdone audio{width:100%}
 .rechint{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.7}
+
+.apl{position:relative;border-radius:26px;padding:22px 18px 18px;background:linear-gradient(155deg,#4a3d99,#2d2563 72%);color:#fff;box-shadow:0 16px 32px rgba(45,37,99,.28);display:flex;flex-direction:column;gap:14px;overflow:hidden}
+.apl:before{content:"";position:absolute;top:-60px;inset-inline-end:-50px;width:170px;height:170px;border-radius:50%;background:rgba(201,162,74,.22)}
+.apl>*{position:relative}
+.apl .ahead{display:flex;align-items:center;gap:12px}
+.apl .acov{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.14);display:grid;place-items:center;flex:none}
+.apl .acov svg{width:22px;height:22px}
+.apl .ahead b{display:block;font-size:13.5px;line-height:1.4}.apl .ahead small{font-size:11px;opacity:.7}
+.apl .wave{display:flex;align-items:center;gap:3px;height:62px;direction:ltr;cursor:pointer;touch-action:none}
+.apl .wave i{flex:1;min-width:2px;border-radius:3px;background:rgba(255,255,255,.26);transition:background .18s}
+.apl .wave i.on{background:#fff}
+.apl .tm{display:flex;justify-content:space-between;direction:ltr;font-size:11.5px;font-weight:700;opacity:.85;font-variant-numeric:tabular-nums;margin-top:-6px}
+.apl .ctl{display:flex;align-items:center;justify-content:center;gap:16px;direction:ltr}
+.apl .big{width:64px;height:64px;border-radius:50%;border:0;background:#fff;color:var(--navy);display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,.3);transition:transform .2s var(--e)}
+.apl .big:active{transform:scale(.92)}.apl .big svg{width:26px;height:26px}
+.apl .sk{width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;cursor:pointer;transition:transform .2s var(--e),background .2s}
+.apl .sk:active{transform:scale(.9);background:rgba(255,255,255,.26)}
+.apl .spd{position:absolute;top:18px;inset-inline-end:16px;border:0;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:11.5px;font-weight:800;padding:5px 11px;cursor:pointer}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <!-- 01 login -->
@@ -828,7 +846,7 @@ async function renderView(){
  $('#v-kind').textContent=VKIND[l.k];
  let media='';
  if(l.k==='video')media=`<div class="vmedia"><video id="v-el" controls playsinline preload="none" poster="${posterOf(l)}"></video></div>`;
- else if(l.k==='audio')media=`<div class="vmedia aud c${l.col||0}" style="background:linear-gradient(145deg,#4a3d99,#2d2563)">${wave()}<audio id="v-el" controls preload="none"></audio></div>`;
+ else if(l.k==='audio')media=`<div class="apl" id="apl"><button class="spd" id="ap-spd">1x</button><div class="ahead"><div class="acov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></div><div><b>${l.t}</b><small>${SNAME[l.s]} · ${l.sz||''}</small></div></div><div class="wave" id="ap-wave">${Array.from({length:44},(_,i)=>`<i style="height:${14+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*46)}px"></i>`).join('')}</div><div class="tm"><span id="ap-cur">0:00</span><span id="ap-dur">${l.dur||'0:00'}</span></div><div class="ctl"><button class="sk" id="ap-b">-10</button><button class="big" id="ap-btn"></button><button class="sk" id="ap-f">+10</button></div><audio id="v-el" preload="metadata"></audio></div>`;
  else media=`<div class="vmedia pdfv"><div class="pp"><b></b><u></u><u></u><u></u><u></u><u></u><u></u></div></div>`;
  const primary=l.k==='pdf'?`<button class="btn pri" id="v-play">${IOPEN}<span>افتح الآن</span></button>`:`<button class="btn pri" id="v-play">${IPLAY}<span>شغّل الآن</span></button>`;
  const down=dl?`<button class="btn done" id="v-dl" disabled><span style="display:flex;align-items:center;gap:6px">✓ محمّل على موبايلك</span></button>`:`<button class="btn dlprog" id="v-dl"><i></i><span>${IDL}<b style="font-weight:700">تحميل</b></span></button>`;
@@ -839,7 +857,15 @@ async function renderView(){
  if(el){const u=await mediaUrl(l);if(tok!==viewTok)return;el.src=u}
  const IPAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
  const pb=$('#v-play');
- const sync=()=>{if(l.k==='pdf')return;const pl=el&&!el.paused&&!el.ended;pb.innerHTML=(pl?IPAUSE:IPLAY)+'<span>'+(pl?'إيقاف الآن':'شغّل الآن')+'</span>'};
+ const ab=$('#ap-btn');
+ const sync=()=>{if(l.k==='pdf')return;const pl=el&&!el.paused&&!el.ended;pb.innerHTML=(pl?IPAUSE:IPLAY)+'<span>'+(pl?'إيقاف الآن':'شغّل الآن')+'</span>';if(ab)ab.innerHTML=pl?IPAUSE:IPLAY};
+ if(l.k==='audio'&&el){const bars=[...$$('#ap-wave i')];const upd=()=>{const d=el.duration&&isFinite(el.duration)?el.duration:0,p=d?el.currentTime/d:0;bars.forEach((b,i)=>b.classList.toggle('on',i<Math.round(p*bars.length)));$('#ap-cur').textContent=fmt(el.currentTime);if(d)$('#ap-dur').textContent=fmt(d)};
+  el.addEventListener('timeupdate',upd);el.addEventListener('loadedmetadata',upd);el.addEventListener('ended',()=>{el.currentTime=0;upd();sync()});
+  const seek=e=>{const r=$('#ap-wave').getBoundingClientRect(),d=el.duration;if(!d)return;el.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d;upd()};
+  $('#ap-wave').addEventListener('click',seek);
+  $('#ap-b').onclick=()=>{el.currentTime=Math.max(0,el.currentTime-10);upd()};$('#ap-f').onclick=()=>{el.currentTime=Math.min(el.duration||1e9,el.currentTime+10);upd()};
+  const SP=[1,1.25,1.5,2];let si=0;$('#ap-spd').onclick=()=>{si=(si+1)%SP.length;el.playbackRate=SP[si];$('#ap-spd').textContent=SP[si]+'x'};
+  ab.onclick=async()=>{if(el.paused||el.ended){try{await el.play()}catch(x){}}else el.pause();sync()}}
  if(el){['play','pause','ended'].forEach(ev=>el.addEventListener(ev,sync))}
  pb.onclick=async()=>{if(l.k==='pdf'){const u=await mediaUrl(l);window.open(u,'_blank')||(location.href=u);return}if(!el)return;if(el.paused||el.ended){try{await el.play()}catch(x){}}else el.pause();sync()};
  const d=$('#v-dl');if(d&&!dl)d.onclick=()=>doDownload(l);
