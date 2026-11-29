@@ -435,6 +435,11 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 .apl.mini .mb{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
 .apl.mini .mt{cursor:pointer}.apl.mini .mt b{font-size:13px;display:block;line-height:1.4}.apl.mini .mt small{font-size:10.5px;opacity:.7}
 .apl.mini .wave{height:32px}.apl.mini .tm{margin-top:0}
+.astack{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+#home-player{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+#home-player:empty{margin-top:0}
+.cv.img{background:#fff;background-size:contain;background-position:center;background-repeat:no-repeat}
+.cv.img .pp,.cv.img .wv{display:none}
 
 .dpin{width:34px;height:34px;border-radius:11px;border:0;background:rgba(45,37,99,.07);color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none;transition:transform .2s var(--e),background .2s}
 .dpin svg{width:16px;height:16px}.dpin:active{transform:scale(.88)}
@@ -533,7 +538,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <section class="page" id="pg-library"><div class="screen">
 <div class="top"><h1>المكتبة</h1><div class="avatar" id="lib-avatar">م</div></div>
 <div class="lchips" id="lib-chips"></div>
-<div id="lib-list" class="lgrid"></div>
+<div id="lib-list" class="lgrid"></div><div id="lib-audio" class="astack"></div>
 </div>
 <div class="tabbar" data-tabs="library"></div></section>
 <!-- item page -->
@@ -766,25 +771,30 @@ const KIND={pdf:'PDF',video:'فيديو',audio:'صوت'};
 const PLAYSVG='<svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>';
 function wave(){const h=[10,22,14,30,18,34,12,26,16,8,24,14];return '<div class="wv">'+h.map(x=>`<i style="height:${x}px"></i>`).join('')+'</div>'}
 function cover(l){
- const bg=l.poster?` style="background:#000 url(${l.poster}) center/cover"`:'';
- let inner='';
- if(l.k==='pdf')inner=`<div class="pp"><b></b><u></u><u></u><u></u><u></u></div><span class="bd">PDF${l.pg?' · '+l.pg+' صفحة':''}</span>`;
+ let bg=l.poster?` style="background:#000 url(${l.poster}) center/cover"`:'';
+ let inner='',xcls='';
+ if(l.k==='pdf'&&l.coverURL){xcls=' img';bg=` style="background:#fff url(${l.coverURL}) center/contain no-repeat"`;inner=`<span class="bd">PDF${l.pg?' · '+l.pg+' صفحة':''}</span>`}
+ else if(l.k==='pdf')inner=`<div class="pp"><b></b><u></u><u></u><u></u><u></u></div><span class="bd">PDF${l.pg?' · '+l.pg+' صفحة':''}</span>`;
  else if(l.k==='video')inner=`<div class="pl">${PLAYSVG}</div><span class="bd">فيديو</span><span class="dur">${l.dur||''}</span>`;
  else inner=wave()+`<span class="bd">صوت</span><span class="dur">${l.dur||''}</span>`;
  const dl=DL.has(l.id)?'<span class="dlb">✓ محمّل</span>':'';
- return `<div class="cv c${l.col||0}"${bg}>${inner}${dl}</div>`}
+ return `<div class="cv c${l.col||0}${xcls}"${bg}>${inner}${dl}</div>`}
 function libCard(l,adm){return `<div class="lit" data-lid="${l.id}">${cover(l)}${adm?`<button class="lpin ${l.pin?'on':''}" data-pin="lib:${l.id}" aria-label="تثبيت">${PINSVG}</button><button class="ldel" data-del="lib:${l.id}" aria-label="مسح"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>`:''}<div class="lt"><h3>${l.t}</h3><div class="meta">${KIND[l.k]} · ${l.sz||''}</div></div></div>`}
 const filt=(arr,k)=>k==='all'?arr:arr.filter(x=>x.s===k||x.s==='all');
 function stagger(el){[...el.children].forEach((c,i)=>{c.classList.add('item');c.style.animationDelay=Math.min(i*55,330)+'ms'})}
 let libF='all',DL=new Set();const LCH=[['all','الكل'],['pdf','ملفات PDF'],['video','فيديو'],['audio','صوت'],['dl','المحمّل']];
 function renderAll(){
  const K=skey(me&&me.s);
- const hn=filt(NEWS,K).filter(x=>x.pin),hl=filt(LIB,K).filter(x=>x.pin);let ll=filt(LIB,K);if(libF==='dl')ll=ll.filter(x=>DL.has(x.id));else if(libF!=='all')ll=ll.filter(x=>x.k===libF);
+ const hn=filt(NEWS,K).filter(x=>x.pin),hl=filt(LIB,K).filter(x=>x.pin&&x.k!=='audio');let ll=filt(LIB,K);if(libF==='dl')ll=ll.filter(x=>DL.has(x.id));else if(libF!=='all')ll=ll.filter(x=>x.k===libF);
  $('#home-news').innerHTML=hn.map(newsCard).join('')||'<div class="empty">مفيش أخبار مثبّتة</div>';
  $('#home-lib').innerHTML=hl.map(x=>libCard(x)).join('')||'<div class="empty" style="grid-column:1/-1">مفيش ملفات مثبّتة</div>';
  $('#news-list').innerHTML=filt(NEWS,K).map(newsCard).join('')||'<div class="empty">مفيش حاجة هنا لسه</div>';
- $('#lib-chips').innerHTML=LCH.map(([k,t])=>`<button class="${k===libF?'on':''}" data-lf="${k}">${t}</button>`).join('');$('#lib-list').innerHTML=ll.map(x=>libCard(x)).join('')||'<div class="empty" style="grid-column:1/-1">مفيش حاجة هنا لسه</div>';
- ['home-news','home-lib','news-list','lib-list'].forEach(id=>stagger($('#'+id)));if(typeof renderHomePlayer==='function')renderHomePlayer();}
+ $('#lib-chips').innerHTML=LCH.map(([k,t])=>`<button class="${k===libF?'on':''}" data-lf="${k}">${t}</button>`).join('');
+ const lla=ll.filter(x=>x.k==='audio'),lls=ll.filter(x=>x.k!=='audio');
+ $('#lib-list').innerHTML=lls.map(x=>libCard(x)).join('');
+ $('#lib-audio').innerHTML=lla.map(x=>audioCardHTML(x)).join('');
+ if(!lls.length&&!lla.length)$('#lib-list').innerHTML='<div class="empty" style="grid-column:1/-1">مفيش حاجة هنا لسه</div>';
+ ['home-news','home-lib','news-list','lib-list','lib-audio'].forEach(id=>{const el=$('#'+id);if(el)stagger(el)});if(typeof renderHomePlayer==='function')renderHomePlayer();if(typeof pdfCovers==='function')pdfCovers()}
 function fmt(s){return Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0')}
 let stream=null,scanOn=false,det=null,track=null;
 const cam=$('#cam'),cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
@@ -1021,12 +1031,12 @@ async function renderView(){
  let media='';
  if(l.k==='video')media=`<div class="vmedia"><video id="v-el" controls playsinline preload="none" poster="${posterOf(l)}"></video></div>`;
  else if(l.k==='audio')media=`<div class="apl" id="apl"><button class="spd" id="ap-spd">1x</button><div class="ahead"><div class="acov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg></div><div><b>${l.t}</b><small>${SNAME[l.s]} · ${l.sz||''}</small></div></div><div class="wave" id="ap-wave">${Array.from({length:44},(_,i)=>`<i style="height:${14+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*46)}px"></i>`).join('')}</div><div class="tm"><span id="ap-cur">0:00</span><span id="ap-dur">${l.dur||'0:00'}</span></div><div class="ctl"><button class="sk" id="ap-b">-10</button><button class="big" id="ap-btn"></button><button class="sk" id="ap-f">+10</button></div><audio id="v-el" preload="metadata"></audio></div>`;
- else media=`<div class="vmedia pdfv"><div class="pp"><b></b><u></u><u></u><u></u><u></u><u></u><u></u></div></div>`;
+ else media=l.coverURL?`<div class="vmedia pdfv" style="background:#fff;padding:10px"><img src="${l.coverURL}" alt="" style="width:100%;display:block;border-radius:14px"></div>`:`<div class="vmedia pdfv"><div class="pp"><b></b><u></u><u></u><u></u><u></u><u></u><u></u></div></div>`;
  const primary=l.k==='pdf'?`<button class="btn pri" id="v-play">${IOPEN}<span>افتح الآن</span></button>`:`<button class="btn pri" id="v-play">${IPLAY}<span>شغّل الآن</span></button>`;
  const down=dl?`<button class="btn done" id="v-dl" disabled><span style="display:flex;align-items:center;gap:6px">✓ محمّل على موبايلك</span></button>`:`<button class="btn dlprog" id="v-dl"><i></i><span>${IDL}<b style="font-weight:700">تحميل</b></span></button>`;
  const note=dl?'اتحمّل على موبايلك، تقدر تفتحه من غير نت.':'"شغّل الآن" بيفتحه مباشرة من النت بدون ما ياخد مساحة. "تحميل" بيحفظه على موبايلك وتفتحه من غير نت.';
  const K=skey(me&&me.s);const more=filt(LIB,K).filter(x=>x.id!==l.id).slice(0,4);
- $('#v-body').innerHTML=media+`<div class="vtitle">${l.t}</div><div class="vmeta"><span class="vchip">${KIND[l.k]}</span><span class="vchip">${l.sz||''}</span>${l.dur?`<span class="vchip">${l.dur}</span>`:''}${l.pg?`<span class="vchip">${l.pg} صفحة</span>`:''}<span class="vchip">${SNAME[l.s]}</span>${dl?'<span class="vchip ok">بدون نت ✓</span>':''}</div><div class="vact">${primary}${down}</div><div class="vnote">${note}</div>${dl?'<button class="vrm" id="v-rm">مسح التحميل من الموبايل</button>':''}`+(more.length?`<div class="sec-title" style="margin-top:6px">كمان في المكتبة</div><div class="lgrid">${more.map(x=>libCard(x)).join('')}</div>`:'');
+ $('#v-body').innerHTML=media+`<div class="vtitle">${l.t}</div><div class="vmeta"><span class="vchip">${KIND[l.k]}</span><span class="vchip">${l.sz||''}</span>${l.dur?`<span class="vchip">${l.dur}</span>`:''}${l.pg?`<span class="vchip">${l.pg} صفحة</span>`:''}<span class="vchip">${SNAME[l.s]}</span>${dl?'<span class="vchip ok">بدون نت ✓</span>':''}</div><div class="vact">${primary}${down}</div><div class="vnote">${note}</div>${dl?'<button class="vrm" id="v-rm">مسح التحميل من الموبايل</button>':''}`+(more.length?`<div class="sec-title" style="margin-top:6px">كمان في المكتبة</div><div class="lgrid">${more.filter(x=>x.k!=='audio').map(x=>libCard(x)).join('')}</div><div class="astack">${more.filter(x=>x.k==='audio').map(x=>audioCardHTML(x)).join('')}</div>`:'');if(l.k==='pdf')pdfCoverURL(l).then(()=>patchCover(l));
  const el=$('#v-el');
  if(el){const u=await mediaUrl(l);if(tok!==viewTok)return;el.src=u}
  const IPAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
@@ -1244,13 +1254,36 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-acard]');i
 
 /* ===== home mini player (card only - opens the item page, no playback on Home) ===== */
 function hpL(){return filt(LIB,skey(me&&me.s)).find(x=>x.k==='audio'&&x.pin)}
+function audioCardHTML(l){const bars=Array.from({length:30},(_,i)=>`<i style="height:${8+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*24)}px"></i>`).join('');return `<div class="apl mini" data-lid="${l.id}" role="button" aria-label="${l.t}"><button class="big" tabindex="-1" aria-hidden="true">${HP_PLAY}</button><div class="mb"><div class="mt"><b>${l.t}</b><small>${SNAME[l.s]} · ${l.sz||''}</small></div><div class="wave">${bars}</div><div class="tm"><span>0:00</span><span>${l.dur||'0:00'}</span></div></div></div>`}
 function renderHomePlayer(){
- const box=$('#home-player');if(!box)return;const l=hpL();
- if(!l){box.innerHTML='';return}
- const bars=Array.from({length:30},(_,i)=>`<i style="height:${8+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*24)}px"></i>`).join('');
- box.innerHTML=`<div class="apl mini" id="hp-card" role="button" aria-label="${l.t}"><button class="big" tabindex="-1" aria-hidden="true">${HP_PLAY}</button><div class="mb"><div class="mt"><b>${l.t}</b><small>${SNAME[l.s]} · ${l.sz||''}</small></div><div class="wave">${bars}</div><div class="tm"><span>0:00</span><span>${l.dur||'0:00'}</span></div></div></div>`;
- $('#hp-card').onclick=()=>openView(l.id);
+ const box=$('#home-player');if(!box)return;
+ const ls=filt(LIB,skey(me&&me.s)).filter(x=>x.k==='audio'&&x.pin);
+ box.innerHTML=ls.map(audioCardHTML).join('');
 }
+/* ===== PDF first-page covers (pdf.js) ===== */
+var pdfjsP=null;
+function loadPdfJs(){if(pdfjsP)return pdfjsP;pdfjsP=new Promise((res,rej)=>{if(window.pdfjsLib)return res();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';s.onload=()=>{window.pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';res()};s.onerror=()=>rej(new Error('cdn'));document.head.appendChild(s)});return pdfjsP}
+async function pdfCoverURL(l){
+ if(l.coverURL!==undefined)return l.coverURL;
+ try{
+  await loadPdfJs();
+  const b=await srcBlob(l);const buf=await b.arrayBuffer();
+  const doc=await window.pdfjsLib.getDocument({data:buf}).promise;
+  const pg=await doc.getPage(1);
+  const base=pg.getViewport({scale:1}),sc=430/base.width,vp=pg.getViewport({scale:sc});
+  const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+  await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+  l.coverURL=c.toDataURL('image/jpeg',.88);
+ }catch(e){l.coverTries=(l.coverTries||0)+1;if(l.coverTries>=3)l.coverURL=''}
+ return l.coverURL;
+}
+function patchCover(l){
+ if(!l.coverURL)return;
+ $$('[data-lid="'+l.id+'"] .cv').forEach(el=>{el.classList.add('img');el.style.background='#fff';el.style.backgroundImage='url('+l.coverURL+')';el.style.backgroundSize='contain';el.style.backgroundPosition='center';el.style.backgroundRepeat='no-repeat'});
+ const vb=$('#v-body .vmedia.pdfv');
+ if(vb&&VIEW&&VIEW.id===l.id){vb.innerHTML=`<img src="${l.coverURL}" alt="" style="width:100%;display:block;border-radius:14px">`;vb.style.background='#fff';vb.style.padding='10px'}
+}
+function pdfCovers(){LIB.filter(l=>l.k==='pdf'&&l.coverURL===undefined&&(l.coverTries||0)<3).forEach(l=>pdfCoverURL(l).then(()=>patchCover(l)))}
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;e.stopPropagation();const [k,id]=b.dataset.pin.split(':');const o=(k==='news'?NEWS:LIB).find(x=>x.id===id);if(!o)return;o.pin=!o.pin;renderAll();renderDash();toast(o.pin?'اتثبّت في الرئيسية ✓':'اتشال من الرئيسية')},true);
 
