@@ -423,7 +423,8 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 .chipsd button{border:1px solid var(--line);background:rgba(255,255,255,.8);font-family:inherit;font-size:11.5px;font-weight:700;color:var(--navy);padding:7px 12px;border-radius:999px;cursor:pointer}
 .chipsd button:active{transform:scale(.94)}
 
-.apl.mini{flex-direction:row;align-items:center;padding:14px 16px;gap:14px;border-radius:22px;cursor:default}
+.apl.mini{flex-direction:row;align-items:center;padding:14px 16px;gap:14px;border-radius:22px;cursor:pointer}
+.apl.mini .wave{cursor:pointer;touch-action:auto}
 .apl.mini .big{width:54px;height:54px;flex:none}
 .apl.mini .mb{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
 .apl.mini .mt{cursor:pointer}.apl.mini .mt b{font-size:13px;display:block;line-height:1.4}.apl.mini .mt small{font-size:10.5px;opacity:.7}
@@ -1001,7 +1002,7 @@ let VIEW=null,viewUrl=null,viewTok=0;
 const VKIND={pdf:'ملف PDF',video:'فيديو',audio:'صوتية'};
 const IPLAY='<svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M7 4.5l12 7.5-12 7.5z"/></svg>',IDL='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>',IOPEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg>';
 function posterOf(l){if(l.poster)return l.poster;try{const c=document.createElement('canvas');c.width=480;c.height=270;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,480,270),P=[['#4a3d99','#2d2563'],['#d9b25a','#a97f2a'],['#2f7f86','#1d4e63'],['#c4566a','#7d2f55']][l.col||0];g.addColorStop(0,P[0]);g.addColorStop(1,P[1]);x.fillStyle=g;x.fillRect(0,0,480,270);return c.toDataURL('image/jpeg',.8)}catch(e){return''}}
-function openView(id){const l=LIB.find(x=>x.id===id);if(!l)return;if(hpA&&!hpA.paused)hpA.pause();VIEW=l;go('view');renderView()}
+function openView(id){const l=LIB.find(x=>x.id===id);if(!l)return;VIEW=l;go('view');renderView()}
 async function mediaUrl(l){if(viewUrl){URL.revokeObjectURL(viewUrl);viewUrl=null}const b=DL.has(l.id)?(await dbGet(l.id))||await srcBlob(l):await srcBlob(l);viewUrl=URL.createObjectURL(b);return viewUrl}
 async function renderView(){
  const l=VIEW;if(!l)return;const tok=++viewTok,dl=DL.has(l.id);
@@ -1029,6 +1030,7 @@ async function renderView(){
   const SP=[1,1.25,1.5,2];let si=0;$('#ap-spd').onclick=()=>{si=(si+1)%SP.length;el.playbackRate=SP[si];$('#ap-spd').textContent=SP[si]+'x'};
   ab.onclick=async()=>{if(el.paused||el.ended){try{await el.play()}catch(x){}}else el.pause();sync()}}
  if(el){['play','pause','ended'].forEach(ev=>el.addEventListener(ev,sync))}
+ sync();
  pb.onclick=async()=>{if(l.k==='pdf'){const u=await mediaUrl(l);window.open(u,'_blank')||(location.href=u);return}if(!el)return;if(el.paused||el.ended){try{await el.play()}catch(x){}}else el.pause();sync()};
  const d=$('#v-dl');if(d&&!dl)d.onclick=()=>doDownload(l);
  const rm=$('#v-rm');if(rm)rm.onclick=async()=>{await dbDel(l.id);DL.delete(l.id);toast('اتمسح من الموبايل');renderView();renderAll()};
@@ -1162,24 +1164,14 @@ $d('#acard-save').addEventListener('click',async()=>{if(!acardA)return;saveF(awa
 function saveF(f){const u=URL.createObjectURL(f),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-acard]');if(c){openCard(ADMINS.find(a=>a.id===c.dataset.acard));return}const d=e.target.closest('[data-aedit]');if(d){openAdm(ADMINS.find(a=>a.id===d.dataset.aedit))}});
 
-/* ===== home mini player ===== */
-var hpA=null,hpId=null,hpUrl=null;
+/* ===== home mini player (card only - opens the item page, no playback on Home) ===== */
 function hpL(){return filt(LIB,skey(me&&me.s)).find(x=>x.k==='audio'&&x.pin)}
-function hpUI(){const b=$('#hp-btn');if(!b||!hpA)return;const pl=!hpA.paused&&!hpA.ended;b.innerHTML=pl?HP_PAUSE:HP_PLAY;
- const d=hpA.duration&&isFinite(hpA.duration)?hpA.duration:0,pr=d?hpA.currentTime/d:0;$$('#hp-wave i').forEach((x,i,a)=>x.classList.toggle('on',i<Math.round(pr*a.length)));
- const c=$('#hp-cur');if(c)c.textContent=fmt(hpA.currentTime);if(d){const e=$('#hp-dur');if(e)e.textContent=fmt(d)}}
 function renderHomePlayer(){
  const box=$('#home-player');if(!box)return;const l=hpL();
- if(!hpA){hpA=new Audio();hpA.preload='metadata';['timeupdate','play','pause','ended','loadedmetadata'].forEach(e=>hpA.addEventListener(e,hpUI))}
- if(!l){hpA.pause();box.innerHTML='';return}
- if(hpId&&hpId!==l.id){hpA.pause();hpId=null;hpA.removeAttribute('src')}
+ if(!l){box.innerHTML='';return}
  const bars=Array.from({length:30},(_,i)=>`<i style="height:${8+Math.round(Math.abs(Math.sin(i*1.7)*Math.cos(i*.45))*24)}px"></i>`).join('');
- box.innerHTML=`<div class="apl mini"><button class="big" id="hp-btn" aria-label="تشغيل"></button><div class="mb"><div class="mt" id="hp-open"><b>${l.t}</b><small>${SNAME[l.s]} · ${l.sz||''}</small></div><div class="wave" id="hp-wave">${bars}</div><div class="tm"><span id="hp-cur">0:00</span><span id="hp-dur">${l.dur||'0:00'}</span></div></div></div>`;
- hpUI();
- $('#hp-open').onclick=()=>openView(l.id);
- const ensure=async()=>{if(hpId===l.id&&hpA.src)return;if(hpUrl){URL.revokeObjectURL(hpUrl);hpUrl=null}const b=DL.has(l.id)?(await dbGet(l.id))||await srcBlob(l):await srcBlob(l);hpUrl=URL.createObjectURL(b);hpA.src=hpUrl;hpId=l.id};
- $('#hp-btn').onclick=async()=>{await ensure();const v=$('#v-el');if(v&&v.pause)v.pause();if(hpA.paused||hpA.ended){try{await hpA.play()}catch(e){}}else hpA.pause();hpUI()};
- $('#hp-wave').onclick=async e=>{await ensure();const r=$('#hp-wave').getBoundingClientRect(),d=hpA.duration;if(!d||!isFinite(d))return;hpA.currentTime=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*d;hpUI()}
+ box.innerHTML=`<div class="apl mini" id="hp-card" role="button" aria-label="${l.t}"><button class="big" tabindex="-1" aria-hidden="true">${HP_PLAY}</button><div class="mb"><div class="mt"><b>${l.t}</b><small>${SNAME[l.s]} · ${l.sz||''}</small></div><div class="wave">${bars}</div><div class="tm"><span>0:00</span><span>${l.dur||'0:00'}</span></div></div></div>`;
+ $('#hp-card').onclick=()=>openView(l.id);
 }
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;e.stopPropagation();const [k,id]=b.dataset.pin.split(':');const o=(k==='news'?NEWS:LIB).find(x=>x.id===id);if(!o)return;o.pin=!o.pin;renderAll();renderDash();toast(o.pin?'اتثبّت في الرئيسية ✓':'اتشال من الرئيسية')},true);
