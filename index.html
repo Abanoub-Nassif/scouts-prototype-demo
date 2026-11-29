@@ -445,6 +445,29 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 .crop-zoom{width:100%;accent-color:var(--navy2)}
 .avatar.ph{background-size:cover;background-position:center;color:transparent}
 .pbtn{margin-top:10px;border:0;background:rgba(45,37,99,.08);color:var(--navy);font-family:inherit;font-weight:800;font-size:12px;padding:8px 14px;border-radius:12px;cursor:pointer}
+
+/* narrow-phone safety: sheets, segmented rows and forms never spill past the screen */
+.msheet{min-width:0;max-width:100%}
+.mform{min-width:0;overflow-x:hidden}
+.mform>*{min-width:0}
+.seg{min-width:0}
+.seg button{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow>*{min-width:0}
+.dinput{min-width:0}
+.dinput input,.dinput select{min-width:0}
+.dfields>*{min-width:0}
+@media(max-width:420px){
+ .seg{gap:6px;padding:4px}
+ .seg button{padding:9px 4px;font-size:11.5px;gap:4px}
+ .seg button svg{width:13px;height:13px;flex:none}
+ .msheet{padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
+ .recrow{flex-wrap:wrap}
+ .mfoot{gap:7px}
+}
+@media(max-width:360px){
+ .seg button{font-size:10.5px;gap:3px}
+ .seg button svg{width:12px;height:12px}
+}
 </style></head><body>
 <div class="toast" id="toast"></div>
 <!-- 01 login -->
@@ -514,8 +537,8 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <!-- 07 profile -->
 <section class="page" id="pg-profile"><div class="screen">
 <div class="top"><h1>حسابي</h1><div class="avatar" id="prof-avatar">م</div></div>
-<div class="id-card"><div class="hd"><img data-l width="24" height="24" alt=""> كارت العضوية</div><div class="qrbox" id="prof-qr"></div><h3 id="prof-name">مينا جرجس</h3><div class="meta" id="prof-stage">كشافة</div><span class="tag" id="prof-cap" style="display:none;margin-top:6px">كابتن المرحلة</span></div>
-<div class="capblock" id="cap-block" style="display:none"><div class="caprow"><div class="capav">★</div><div><b id="cap-title">كابتن مرحلة كشافة</b><small id="cap-sub">عندك صلاحية النشر وإدارة الأعضاء</small></div></div><button class="btn pri" id="open-dash">فتح الداشبورد</button></div>
+<div class="id-card"><div class="hd"><img data-l width="24" height="24" alt=""> كارت العضوية</div><div class="qrbox" id="prof-qr"></div><h3 id="prof-name">مينا جرجس</h3><div class="meta" id="prof-stage">كشافة</div><span class="tag" id="prof-cap" style="display:none;margin-top:6px">قائد المرحلة</span></div>
+<div class="capblock" id="cap-block" style="display:none"><div class="caprow"><div class="capav">★</div><div><b id="cap-title">قائد مرحلة كشافة</b><small id="cap-sub">عندك صلاحية النشر وإدارة الأعضاء</small></div></div><button class="btn pri" id="open-dash">فتح الداشبورد</button></div>
 <button class="btn sec" id="logout-btn">خروج</button>
 </div>
 <div class="tabbar" data-tabs="profile"></div></section>
@@ -543,7 +566,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <!-- 10 captain dashboard -->
 <section class="page" id="pg-dash"><div class="dash">
 <aside class="dside">
-<div class="dside-top"><div class="dlogo"><img data-l alt=""></div><div><b>كشافة مارمينا وأبي سيفين</b><small id="d-side-sub">لوحة الكابتن</small></div></div>
+<div class="dside-top"><div class="dlogo"><img data-l alt=""></div><div><b>كشافة مارمينا وأبي سيفين</b><small id="d-side-sub">لوحة القائد</small></div></div>
 <div class="dstage"><i></i> <span id="d-stage-lbl">أدمن مرحلة كشافة</span></div>
 <nav class="dnav">
 <button class="dnav-btn on" data-panel="ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg> نظرة عامة</button>
@@ -554,11 +577,11 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div class="dside-foot"><button class="dnav-btn" id="dash-back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg> رجوع للتطبيق</button></div>
 </aside>
 <main class="dmain">
-<div class="dtopm"><button class="dmenu-btn" id="dmenu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="dnavm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="dlogo"><img data-l alt=""></div><div class="dtopm-tt"><b id="d-top-t">لوحة الكابتن</b><small id="d-top-s">أدمن مرحلة كشافة</small></div><div class="avatar" id="dash-avatar-m">م</div></div>
+<div class="dtopm"><button class="dmenu-btn" id="dmenu-btn" type="button" aria-label="القائمة" aria-expanded="false" aria-controls="dnavm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="dlogo"><img data-l alt=""></div><div class="dtopm-tt"><b id="d-top-t">لوحة القائد</b><small id="d-top-s">قائد مرحلة كشافة</small></div><div class="avatar" id="dash-avatar-m">م</div></div>
 <div class="dhead"><div><div class="meta">لوحة التحكم</div><h1 id="dash-title">نظرة عامة</h1></div>
 <div class="dhead-actions"><button class="dbtn" data-pub="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> نشر جديد</button><div class="avatar" id="dash-avatar">م</div></div></div>
 <div class="dnavm" id="dnavm">
-<div class="dnavm-head"><div><b>كشافة مارمينا وأبي سيفين</b><small id="dnavm-stage">أدمن مرحلة كشافة</small></div><button class="dnavm-x" id="dnavm-x" type="button" aria-label="قفل القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="dnavm-head"><div><b>كشافة مارمينا وأبي سيفين</b><small id="dnavm-stage">قائد مرحلة كشافة</small></div><button class="dnavm-x" id="dnavm-x" type="button" aria-label="قفل القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <button class="on" data-panel="ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg> نظرة عامة</button>
 <button data-panel="members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"/><path d="M17 5.5a3 3 0 010 5.6M18 14.6c2.2.6 3.5 2.2 3.5 4.4"/></svg> الأعضاء</button>
 <button data-panel="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg> النشر</button>
@@ -642,7 +665,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div class="mhead"><div><h2 id="adm-title">أدمن جديد</h2><div class="msub">الأدمن بيدخل بالاسم وكلمة السر أو بكود الـQR</div></div><button class="mx" data-close="modal-adm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="mform">
 <div class="phpick"><div class="pho" id="adm-photo">+</div><div style="flex:1"><button type="button" class="dbtn ghost" id="adm-photo-btn" style="width:100%">صورة الأدمن</button><input type="file" id="adm-photo-file" accept="image/*" hidden></div></div>
-<div class="dfield"><label>النوع</label><div class="seg" id="adm-g"><button type="button" data-g="m">قائد</button><button type="button" data-g="f">شفتان</button></div></div>
+<div class="dfield"><label>اللقب</label><div class="seg" id="adm-g"><button type="button" data-g="m">قائد</button><button type="button" data-g="f">شفتان</button></div></div>
 <div class="dfield"><label>الاسم الكامل</label><div class="dinput"><input id="adm-name" autocomplete="off" placeholder="مثال: جورج ميلاد"></div></div>
 <div class="mrow"><div class="dfield"><label>سنة الميلاد</label><div class="dinput"><select id="adm-by" class="dsel"></select></div></div><div class="dfield"><label>تاريخ الميلاد</label><div class="dinput"><input id="adm-bd" type="date"></div></div><div class="dfield"><label>رقم الموبايل</label><div class="dinput"><input id="adm-phone" inputmode="tel" placeholder="01xxxxxxxxx"></div></div></div>
 <div class="mrow"><div class="dfield"><label>الصلاحية</label><div class="dinput"><select id="adm-role" class="dsel"><option value="stage">أدمن مرحلة</option><option value="super">أدمن كبير</option></select></div></div><div class="dfield" id="adm-stage-wrap"><label>المرحلة</label><div class="dinput"><select id="adm-stage" class="dsel"><option value="a">أشبال</option><option value="k">كشافة</option><option value="m">متقدم</option></select></div></div></div>
@@ -782,8 +805,11 @@ let me={n:'مينا جرجس',s:'كشافة',i:'AD-003',r:'captain'};
 $('#login-btn').addEventListener('click',()=>{const n=$('#login-name').value.trim(),p=$('#login-pass').value;if(!n||!p){toast('اكتب الاسم وكلمة السر');return}const ad=ADMINS.find(a=>a.n===n);if(ad){if(p!==(ad.pw||'scout123')){toast('كلمة السر غلط');return}setMe(adminMe(ad))}else setMe({n:n,s:'كشافة',i:rid()});toast('أهلاً '+dispName(me).split(' ').slice(0,2).join(' '));go('home')});
 var PH={};try{PH=JSON.parse(localStorage.getItem('scouts-ph')||'{}')}catch(e){}
 function admOf(m){return m&&typeof ADMINS!=='undefined'?ADMINS.find(a=>a.id===m.i):null}
-function ttl(a){return a&&a.n!=='المالك'&&a.n!=='الأدمن الكبير'?(a.g==='f'?'شفتان ':'القائد '):''}
-function dispName(m){const a=admOf(m);return a?ttl(a)+a.n:m.n}
+function gOf(a){return a&&a.g==='f'?'f':'m'}
+function lw(g){return g==='f'?'شفتان':'القائد'}
+function stageRole(g,st){return (g==='f'?'شفتان':'قائد')+' مرحلة '+(st||'كشافة')}
+function ttl(a){return a&&a.n!=='المالك'&&a.n!=='الأدمن الكبير'?(lw(gOf(a))+' '):''}
+function dispName(m){const a=admOf(m);if(a)return ttl(a)+a.n;let mem=null;try{mem=(typeof MEMBERS!=='undefined'&&m&&m.n)?MEMBERS.find(x=>x.n===m.n):null}catch(e){}return mem&&mem.r==='captain'?lw(mem.g)+' '+m.n:m.n}
 function phOf(m){const a=m&&admOf(m);return m&&(PH[m.i]||(a&&a.photo))||''}
 function setName(n){const m=me||{n:n},d=dispName(m),ph=phOf(m);$('#home-name').textContent=d;$('#prof-name').textContent=d;['home-avatar','news-avatar','lib-avatar','prof-avatar','dash-avatar-m'].forEach(id=>{const e=$('#'+id);if(!e)return;e.classList.toggle('ph',!!ph);e.style.backgroundImage=ph?`url(${ph})`:'';e.textContent=ph?'':(n.trim()[0]||'م')})}
 function setMe(m){me=m;authed=true;try{localStorage.setItem('scouts-me',JSON.stringify(m))}catch(e){}setName(m.n);const st=m.s||'كشافة';$('#prof-stage').textContent=st;const hs=$('#home-stage');if(hs)hs.textContent=st==='كل المراحل'?st:'مرحلة '+st;const us=$('#up-stage');if(us)us.value=st;const cs=$('#cr-stage-val');if(cs)cs.value=st;drawQRs();renderAll();syncCaptain()}
@@ -812,14 +838,14 @@ drawQRs();renderAll();
 const DST={a:'أشبال',k:'كشافة',m:'متقدم'};
 const DPT={ov:'نظرة عامة',members:'الأعضاء',posts:'النشر',library:'المكتبة',admins:'الأدمنز'};
 let MEMBERS=[
- {id:'SC-1042',n:'مينا جرجس',s:'k',r:'captain',bd:'2006-03-14',phone:'01012345678',dad:'جرجس فؤاد',dadPh:'01234567890',mom:'مارينا سمير',momPh:'01122334455',addr:'شبرا الخيمة – شارع المطرية',join:'2022-09-01',notes:'كابتن مرحلة كشافة'},
- {id:'SC-1043',n:'بيشوي عادل فؤاد',s:'k',bd:'2009-07-02',phone:'01098765432',dad:'عادل فؤاد',dadPh:'01276543210',mom:'نيفين ماجد',momPh:'01155667788',addr:'شبرا الخيمة – شارع أحمد عرابي',join:'2023-09-05',notes:'قائد طليعة'},
- {id:'SC-1044',n:'كيرلس مجدي صليب',s:'k',bd:'2010-01-19',phone:'01144556677',dad:'مجدي صليب',dadPh:'01066778899',mom:'إيريني سمير',momPh:'01233445566',addr:'شبرا الخيمة – بهتيم',join:'2023-09-05',notes:''},
- {id:'SC-1045',n:'فيلوباتير سمير رزق',s:'k',bd:'2009-09-30',phone:'01011223344',dad:'سمير رزق',dadPh:'01199887766',mom:'مارتينا نبيل',momPh:'01055443322',addr:'شبرا الخيمة – مسطرد',join:'2024-09-10',notes:''},
- {id:'SC-1046',n:'ستيفن ماجد حنا',s:'k',bd:'2008-04-21',phone:'01277889900',dad:'ماجد حنا',dadPh:'01022334455',mom:'سارة جمال',momPh:'01188990011',addr:'شبرا الخيمة – شارع 15 مايو',join:'2024-09-10',notes:'محتاج متابعة في الحضور'},
- {id:'SC-1047',n:'مينا رأفت شكري',s:'k',bd:'2011-11-08',phone:'01166778899',dad:'رأفت شكري',dadPh:'01211223344',mom:'دميانة فادي',momPh:'01099887766',addr:'شبرا الخيمة – عزبة عثمان',join:'2025-09-12',notes:''},
- {id:'SC-1031',n:'مارك صفوت لبيب',s:'a',bd:'2013-05-08',phone:'01033445566',dad:'صفوت لبيب',dadPh:'01144332211',mom:'مريم عاطف',momPh:'01266554433',addr:'شبرا الخيمة',join:'2024-09-10',notes:''},
- {id:'SC-1021',n:'أندرو جمال حبيب',s:'m',bd:'2006-06-17',phone:'01255667788',dad:'جمال حبيب',dadPh:'01077665544',mom:'إيمان رشدي',momPh:'01133221100',addr:'شبرا الخيمة',join:'2021-09-01',notes:''}];
+ {id:'SC-1042',n:'مينا جرجس',s:'k',g:'m',r:'captain',bd:'2006-03-14',phone:'01012345678',dad:'جرجس فؤاد',dadPh:'01234567890',mom:'مارينا سمير',momPh:'01122334455',addr:'شبرا الخيمة – شارع المطرية',join:'2022-09-01',notes:'قائد مرحلة كشافة'},
+ {id:'SC-1043',n:'بيشوي عادل فؤاد',s:'k',g:'m',bd:'2009-07-02',phone:'01098765432',dad:'عادل فؤاد',dadPh:'01276543210',mom:'نيفين ماجد',momPh:'01155667788',addr:'شبرا الخيمة – شارع أحمد عرابي',join:'2023-09-05',notes:'قائد طليعة'},
+ {id:'SC-1044',n:'كيرلس مجدي صليب',s:'k',g:'m',bd:'2010-01-19',phone:'01144556677',dad:'مجدي صليب',dadPh:'01066778899',mom:'إيريني سمير',momPh:'01233445566',addr:'شبرا الخيمة – بهتيم',join:'2023-09-05',notes:''},
+ {id:'SC-1045',n:'فيلوباتير سمير رزق',s:'k',g:'m',bd:'2009-09-30',phone:'01011223344',dad:'سمير رزق',dadPh:'01199887766',mom:'مارتينا نبيل',momPh:'01055443322',addr:'شبرا الخيمة – مسطرد',join:'2024-09-10',notes:''},
+ {id:'SC-1046',n:'ستيفن ماجد حنا',s:'k',g:'m',bd:'2008-04-21',phone:'01277889900',dad:'ماجد حنا',dadPh:'01022334455',mom:'سارة جمال',momPh:'01188990011',addr:'شبرا الخيمة – شارع 15 مايو',join:'2024-09-10',notes:'محتاج متابعة في الحضور'},
+ {id:'SC-1047',n:'مينا رأفت شكري',s:'k',g:'m',bd:'2011-11-08',phone:'01166778899',dad:'رأفت شكري',dadPh:'01211223344',mom:'دميانة فادي',momPh:'01099887766',addr:'شبرا الخيمة – عزبة عثمان',join:'2025-09-12',notes:''},
+ {id:'SC-1031',n:'مارك صفوت لبيب',s:'a',g:'m',bd:'2013-05-08',phone:'01033445566',dad:'صفوت لبيب',dadPh:'01144332211',mom:'مريم عاطف',momPh:'01266554433',addr:'شبرا الخيمة',join:'2024-09-10',notes:''},
+ {id:'SC-1021',n:'أندرو جمال حبيب',s:'m',g:'m',bd:'2006-06-17',phone:'01255667788',dad:'جمال حبيب',dadPh:'01077665544',mom:'إيمان رشدي',momPh:'01133221100',addr:'شبرا الخيمة',join:'2021-09-01',notes:''}];
 let dPanel='ov',mdCur=null,editId=null,postType='news',postFile=null,postObj=null;
 const $d=s=>document.querySelector(s), $$d=s=>[...document.querySelectorAll(s)];
 const DMON=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
@@ -896,9 +922,9 @@ function df(l,v){return `<div class="df"><span>${l}</span><b>${v||'—'}</b></di
 function openMember(id){
  const m=MEMBERS.find(x=>x.id===id);if(!m)return;mdCur=m;
  $d('#md-body').innerHTML=`
- <div class="midcard"><div class="dmav">${m.n.trim()[0]||''}</div><div><b>${m.n}</b><div class="mtags"><span class="mtag">${DST[m.s]}</span>${m.r==='captain'?'<span class="mtag gold">كابتن المرحلة</span>':''}<span class="mtag">${m.id}</span></div></div></div>
+ <div class="midcard"><div class="dmav">${m.n.trim()[0]||''}</div><div><b>${m.n}</b><div class="mtags"><span class="mtag">${DST[m.s]}</span>${m.r==='captain'?'<span class="mtag gold">'+(m.g==='f'?'شفتان':'قائد')+' المرحلة</span>':''}<span class="mtag">${m.id}</span></div></div></div>
  <div class="mdqr"><div class="qrbox">${qrSVG({n:m.n,s:DST[m.s],i:m.id})}</div><div class="meta">كارت العضوية<br><b style="color:var(--navy)">${m.n}</b><br>${DST[m.s]}<br>${m.phone||''}</div></div>
- <div class="dfields">${df('الاسم الكامل',m.n)}${df('تاريخ الميلاد',dDate(m.bd))}${df('السن',dAge(m.bd)+' سنة')}${df('الموبايل',m.phone)}${df('اسم الأب',m.dad)}${df('رقم الأب',m.dadPh)}${df('اسم الأم',m.mom)}${df('رقم الأم',m.momPh)}${df('العنوان',m.addr)}${df('تاريخ الانضمام',dDate(m.join))}${df('ملاحظات',m.notes)}${df('المرحلة',DST[m.s])}</div>`;
+ <div class="dfields">${df('الاسم الكامل',m.n)}${df('النوع',m.g==='f'?'بنت':'ولد')}${df('تاريخ الميلاد',dDate(m.bd))}${df('السن',dAge(m.bd)+' سنة')}${df('الموبايل',m.phone)}${df('اسم الأب',m.dad)}${df('رقم الأب',m.dadPh)}${df('اسم الأم',m.mom)}${df('رقم الأم',m.momPh)}${df('العنوان',m.addr)}${df('تاريخ الانضمام',dDate(m.join))}${df('ملاحظات',m.notes)}${df('المرحلة',DST[m.s])}</div>`;
  openM('modal-member');
 }
 function openForm(m){
@@ -919,7 +945,7 @@ function saveMember(){
  if(!n){toast('اكتب اسم العضو');$d('#mf-name').focus();return}
  const ph=$d('#mf-phone').value.trim(),dph=$d('#mf-dadph').value.trim(),mph=$d('#mf-momph').value.trim();
  if(!ph&&!dph&&!mph){toast('اكتب رقم العضو أو رقم الأب أو الأم');$d('#mf-phone').focus();return}
- const v={n:n,g:segGet('mf-g'),bd:$d('#mf-bd').value,phone:$d('#mf-phone').value.trim(),join:$d('#mf-join').value,dad:$d('#mf-dad').value.trim(),dadPh:$d('#mf-dadph').value.trim(),mom:$d('#mf-mom').value.trim(),momPh:$d('#mf-momph').value.trim(),addr:$d('#mf-addr').value.trim(),notes:$d('#mf-notes').value.trim()};
+ const v={n:n,g:segGet('mf-g')||'m',bd:$d('#mf-bd').value,phone:$d('#mf-phone').value.trim(),join:$d('#mf-join').value,dad:$d('#mf-dad').value.trim(),dadPh:$d('#mf-dadph').value.trim(),mom:$d('#mf-mom').value.trim(),momPh:$d('#mf-momph').value.trim(),addr:$d('#mf-addr').value.trim(),notes:$d('#mf-notes').value.trim()};
  if(editId){const m=MEMBERS.find(x=>x.id===editId);if(m){Object.assign(m,v);if(isSup())m.s=$d('#mf-stage').value||m.s}toast('اتحفظ ✓')}
  else{MEMBERS.push(Object.assign({id:'SC-'+(1048+MEMBERS.length),s:$d('#mf-stage').value||'k'},v));toast('العضو اتضاف ✓')}
  closeM('modal-form');renderDash();setPanel('members');
@@ -951,8 +977,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$$d('.modal.show').f
 function syncCaptain(){
  const cap=!!(me&&(me.r==='captain'||me.r==='super'||me.r==='owner'));
  const bl=$('#cap-block');if(bl)bl.style.display=cap?'flex':'none';
- const ct=$('#prof-cap');if(ct){ct.style.display=cap?'inline-block':'none';ct.textContent=ROLE_T[me.r]||'كابتن المرحلة'}
- const t=$('#cap-title');if(t)t.textContent=me.r==='owner'?'المالك':(me.r==='super'?'الأدمن الكبير':'كابتن مرحلة '+(me.s||'كشافة'));
+ const ct=$('#prof-cap');if(ct){ct.style.display=cap?'inline-block':'none';ct.textContent=me.r==='owner'?'المالك':(me.r==='super'?'أدمن كبير':lw(gOf(me)))}
+ const t=$('#cap-title');if(t)t.textContent=me.r==='owner'?'المالك':(me.r==='super'?'الأدمن الكبير':stageRole(gOf(me),me.s||'كشافة'));
  const cs=$('#cap-sub');if(cs)cs.textContent=isSup()?'تدير كل المراحل والأدمنز':'عندك صلاحية النشر وإدارة الأعضاء';
 }
 const _goDash=go;
@@ -1046,24 +1072,25 @@ $d('#rec-replace').addEventListener('click',()=>$d('#post-file').click());
 $d('#rec-clear').addEventListener('click',recReset);
 
 /* ===== roles & admins ===== */
-const ROLE_T={owner:'المالك',super:'أدمن كبير',captain:'أدمن مرحلة'};
 const ADMINS=[
  {id:'AD-001',g:'m',n:'المالك',role:'owner',s:'all',phone:'01000000001',bd:'1998-04-10',photo:''},
  {id:'AD-002',g:'m',n:'الأدمن الكبير',role:'super',s:'all',phone:'01011112222',bd:'1990-05-12',photo:''},
  {id:'AD-003',g:'m',n:'مينا جرجس',role:'stage',s:'k',phone:'01012345678',bd:'2006-03-14',photo:''},
  {id:'AD-004',g:'m',n:'جورج ميلاد',role:'stage',s:'a',phone:'01022223333',bd:'1998-02-03',photo:''},
- {id:'AD-005',g:'m',n:'بولا نادر',role:'stage',s:'m',phone:'01033334444',bd:'1996-08-21',photo:''}];
+ {id:'AD-005',g:'m',n:'بولا نادر',role:'stage',s:'m',phone:'01033334444',bd:'1996-08-21',photo:''},
+ {id:'AD-006',g:'f',n:'مارينا سمير',role:'stage',s:'a',phone:'01044445555',bd:'1999-11-02',photo:''}];
 function adminMe(a){return{n:a.n,g:a.g,s:a.role==='stage'?DST[a.s]:'كل المراحل',i:a.id,r:a.role==='stage'?'captain':a.role}}
-function admRole(a){return a.role==='stage'?'أدمن مرحلة '+DST[a.s]:(a.role==='owner'?'المالك':'أدمن كبير')}
+function admRole(a){return a.role==='stage'?stageRole(gOf(a),DST[a.s]):(a.role==='owner'?'المالك':'أدمن كبير')}
 function pho(a,cls){const st=a.photo?`style="background-image:url(${a.photo})"`:'';return `<div class="pho ${cls||''}" ${st}>${a.photo?'':(a.n.trim()[0]||'')}</div>`}
-$('#demo-acc').innerHTML=[['المالك','المالك'],['الأدمن الكبير','أدمن كبير'],['مينا جرجس','أدمن كشافة'],['جورج ميلاد','أدمن أشبال'],['بولا نادر','أدمن متقدم']].map(([n,t])=>`<button type="button" data-fill="${n}">${t}</button>`).join('');
+$('#demo-acc').innerHTML=[['المالك','المالك'],['الأدمن الكبير','أدمن كبير'],['مينا جرجس','قائد كشافة'],['جورج ميلاد','قائد أشبال'],['بولا نادر','قائد متقدم'],['مارينا سمير','شفتان أشبال']].map(([n,t])=>`<button type="button" data-fill="${n}">${t}</button>`).join('');
 $('#demo-acc').addEventListener('click',e=>{const b=e.target.closest('[data-fill]');if(!b)return;$('#login-name').value=b.dataset.fill;$('#login-pass').value='scout123'});
 function canManage(a){if(!me)return false;if(a.id===me.i)return false;if(a.role==='owner')return false;return isSup()}
 function applyRole(){
  const sup=isSup(),r=me&&me.r;
- const lbl=r==='owner'?'المالك':(sup?'الأدمن الكبير':'أدمن مرحلة '+(me.s||'كشافة'));
+ const g=gOf(me);
+ const lbl=r==='owner'?'المالك':(sup?'الأدمن الكبير':stageRole(g,me.s||'كشافة'));
  $d('#d-stage-lbl').textContent=lbl;$d('#d-top-s').textContent=lbl;if($d('#dnavm-stage'))$d('#dnavm-stage').textContent=lbl;
- const t=sup?'لوحة الأدمن الكبير':'لوحة الكابتن';$d('#d-top-t').textContent=t;$d('#d-side-sub').textContent=t;
+ const t=sup?'لوحة الأدمن الكبير':(g==='f'?'لوحة الشفتان':'لوحة القائد');$d('#d-top-t').textContent=t;$d('#d-side-sub').textContent=t;
  $d('#d-posts-t').textContent=sup?'كل المنشورات':'منشورات مرحلة '+(me.s||'كشافة');
  $d('#d-posts-s').textContent=sup?'اختار المرحلة اللي تنشر لها':'أي حاجة تنشرها هنا بتوصل لأعضاء '+(me.s||'كشافة')+' بس';
  $d('#post-sub').textContent=sup?'اختار المرحلة اللي هيوصلها':'بيوصل لأعضاء مرحلة '+(me.s||'كشافة')+' بس';
@@ -1090,7 +1117,7 @@ let admEdit=null,admPhoto='';
 function setAdmPhoto(u){admPhoto=u||'';const e=$d('#adm-photo');e.style.backgroundImage=u?`url(${u})`:'';e.textContent=u?'':(($d('#adm-name').value.trim()[0])||'+')}
 function openAdm(a){
  admEdit=a||null;$d('#adm-title').textContent=a?'تعديل الأدمن':'أدمن جديد';
- $d('#adm-name').value=a?a.n:'';segSet('adm-g',a?a.g:'m');syncBY('adm');$d('#adm-bd').value=a?a.bd||'':'';$d('#adm-phone').value=a?a.phone||'':'';
+ $d('#adm-name').value=a?a.n:'';segSet('adm-g',a?a.g:'');syncBY('adm');$d('#adm-bd').value=a?a.bd||'':'';$d('#adm-phone').value=a?a.phone||'':'';
  $d('#adm-role').value=a&&a.role!=='stage'?'super':'stage';$d('#adm-stage').value=a&&a.role==='stage'?a.s:(dSF!=='all'?dSF:'k');
  $d('#adm-pass').value=a?(a.pw||'scout123'):genPw();
  const own=a&&a.role==='owner';$d('#adm-role').disabled=!!own||(a&&a.id===(me&&me.i));
@@ -1107,7 +1134,8 @@ $d('#adm-new').addEventListener('click',()=>openAdm(null));
 $d('#adm-save').addEventListener('click',()=>{
  const n=$d('#adm-name').value.trim();if(!n){toast('اكتب اسم الأدمن');$d('#adm-name').focus();return}
  if(ADMINS.some(a=>a.n===n&&a!==admEdit)){toast('الاسم ده موجود');return}
- const role=$d('#adm-role').value,v={g:segGet('adm-g'),n,bd:$d('#adm-bd').value,phone:$d('#adm-phone').value.trim(),photo:admPhoto,pw:$d('#adm-pass').value.trim()||'scout123'};
+ const gg=segGet('adm-g');if(!gg){toast('اختار اللقب: قائد ولا شفتان');return}
+ const role=$d('#adm-role').value,v={g:gg,n,bd:$d('#adm-bd').value,phone:$d('#adm-phone').value.trim(),photo:admPhoto,pw:$d('#adm-pass').value.trim()||'scout123'};
  if(admEdit){Object.assign(admEdit,v);if(admEdit.role!=='owner'){admEdit.role=role==='super'?'super':'stage';admEdit.s=role==='super'?'all':$d('#adm-stage').value}toast('اتحفظ ✓')}
  else{ADMINS.push(Object.assign({id:'AD-'+String(ADMINS.length+1).padStart(3,'0'),role:role==='super'?'super':'stage',s:role==='super'?'all':$d('#adm-stage').value},v));toast('الأدمن اتضاف ✓')}
  closeM('modal-adm');renderAdmins();renderDash();setPanel('admins')});
@@ -1157,8 +1185,8 @@ function renderHomePlayer(){
 document.addEventListener('click',e=>{const b=e.target.closest('[data-pin]');if(!b)return;e.stopPropagation();const [k,id]=b.dataset.pin.split(':');const o=(k==='news'?NEWS:LIB).find(x=>x.id===id);if(!o)return;o.pin=!o.pin;renderAll();renderDash();toast(o.pin?'اتثبّت في الرئيسية ✓':'اتشال من الرئيسية')},true);
 
 /* ===== gender seg, birth year, crop ===== */
-function segSet(id,g){$$d('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.g===(g||'m')))}
-function segGet(id){const b=document.querySelector('#'+id+' button.on');return b?b.dataset.g:'m'}
+function segSet(id,g){$$d('#'+id+' button').forEach(b=>b.classList.toggle('on',!!g&&b.dataset.g===g))}
+function segGet(id){const b=document.querySelector('#'+id+' button.on');return b?b.dataset.g:''}
 $$d('.seg').forEach(sg=>sg.addEventListener('click',e=>{const b=e.target.closest('button');if(b)segSet(sg.id,b.dataset.g)}));
 (function(){const y=new Date().getFullYear();['mf','adm'].forEach(k=>{const sel=$d('#'+k+'-by');sel.innerHTML='<option value="">اختار السنة</option>'+Array.from({length:70},(_,i)=>`<option value="${y-i}">${y-i}</option>`).join('');
  sel.addEventListener('change',()=>{const inp=$d('#'+k+'-bd'),old=inp.value||'';const md=old.length>=10?old.slice(4):'-01-01';inp.value=sel.value?sel.value+md:'';syncBY(k)});
