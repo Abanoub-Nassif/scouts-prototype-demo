@@ -837,7 +837,11 @@ async function renderView(){
  $('#v-body').innerHTML=media+`<div class="vtitle">${l.t}</div><div class="vmeta"><span class="vchip">${KIND[l.k]}</span><span class="vchip">${l.sz||''}</span>${l.dur?`<span class="vchip">${l.dur}</span>`:''}${l.pg?`<span class="vchip">${l.pg} صفحة</span>`:''}<span class="vchip">${SNAME[l.s]}</span>${dl?'<span class="vchip ok">بدون نت ✓</span>':''}</div><div class="vact">${primary}${down}</div><div class="vnote">${note}</div>${dl?'<button class="vrm" id="v-rm">مسح التحميل من الموبايل</button>':''}`+(more.length?`<div class="sec-title" style="margin-top:6px">كمان في المكتبة</div><div class="lgrid">${more.map(x=>libCard(x)).join('')}</div>`:'');
  const el=$('#v-el');
  if(el){const u=await mediaUrl(l);if(tok!==viewTok)return;el.src=u}
- $('#v-play').onclick=async()=>{if(l.k==='pdf'){const u=await mediaUrl(l);window.open(u,'_blank')||(location.href=u);return}const e=$('#v-el');if(e){e.scrollIntoView({block:'center',behavior:'smooth'});try{await e.play()}catch(x){}}};
+ const IPAUSE='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+ const pb=$('#v-play');
+ const sync=()=>{if(l.k==='pdf')return;const pl=el&&!el.paused&&!el.ended;pb.innerHTML=(pl?IPAUSE:IPLAY)+'<span>'+(pl?'إيقاف الآن':'شغّل الآن')+'</span>'};
+ if(el){['play','pause','ended'].forEach(ev=>el.addEventListener(ev,sync))}
+ pb.onclick=async()=>{if(l.k==='pdf'){const u=await mediaUrl(l);window.open(u,'_blank')||(location.href=u);return}if(!el)return;if(el.paused||el.ended){try{await el.play()}catch(x){}}else el.pause();sync()};
  const d=$('#v-dl');if(d&&!dl)d.onclick=()=>doDownload(l);
  const rm=$('#v-rm');if(rm)rm.onclick=async()=>{await dbDel(l.id);DL.delete(l.id);toast('اتمسح من الموبايل');renderView();renderAll()};
 }
