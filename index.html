@@ -141,7 +141,7 @@ h3{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.5}.meta{font
  .dlogo{width:32px;height:32px}
  .dnav-btn{padding:6px 9px;font-size:12px}
 }
-.dside{width:258px;flex:none;background:linear-gradient(185deg,#2b2360,#241d52 60%,#1e1845);color:#fff;display:flex;flex-direction:column;gap:16px;padding:22px 14px;position:sticky;top:0;height:100vh;overflow:auto;scrollbar-width:none}
+.dside{width:258px;flex:none;background:linear-gradient(185deg,#2b2360,#241d52 60%,#1e1845);color:#fff;display:flex;flex-direction:column;gap:16px;padding:22px 14px;position:sticky;top:0;height:100vh;height:100dvh;max-height:100vh;max-height:100dvh;overflow:hidden;scrollbar-width:none}
 .dside-top{display:flex;align-items:center;gap:10px;padding:0 4px}
 .dlogo{width:42px;height:42px;flex:none;border-radius:13px;background:rgba(255,255,255,.1);display:grid;place-items:center;padding:6px}
 .dlogo img{width:100%;height:100%;object-fit:contain}
@@ -149,14 +149,14 @@ h3{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.5}.meta{font
 .dside-top small{font-size:10.5px;color:#bdb6e4}
 .dstage{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);padding:9px 11px;border-radius:13px;font-size:11.5px;font-weight:700;color:#f6eeda}
 .dstage i{width:7px;height:7px;border-radius:50%;background:#71dd90;box-shadow:0 0 0 4px rgba(113,221,144,.16);flex:none}
-.dnav{display:flex;flex-direction:column;gap:5px}
+.dnav{display:flex;flex-direction:column;gap:5px;flex:1;min-height:0;overflow:auto;scrollbar-width:none}
 .dnav-btn{display:flex;align-items:center;gap:10px;background:transparent;border:0;color:#d5d0ee;font-family:inherit;font-size:13px;font-weight:600;padding:11px 12px;border-radius:13px;cursor:pointer;text-align:start;transition:background .22s var(--e),color .22s,transform .18s var(--e)}
 .dnav-btn svg{width:18px;height:18px;flex:none;opacity:.85}
 .dnav-btn:active{transform:scale(.97)}
 .dnav-btn:hover{background:rgba(255,255,255,.07);color:#fff}
 .dnav-btn.on{background:#fff;color:var(--navy);box-shadow:0 10px 22px rgba(0,0,0,.2)}
 .dnav-btn.on svg{opacity:1}
-.dside-foot{margin-top:auto;display:flex;flex-direction:column;gap:7px;position:sticky;bottom:0;padding-top:10px;background:linear-gradient(180deg,rgba(30,24,69,0),#1e1845 45%)}
+.dside-foot{margin-top:auto;display:flex;flex-direction:column;gap:7px;flex:none;padding-top:8px;padding-bottom:env(safe-area-inset-bottom,0px);border-top:1px solid rgba(255,255,255,.08)}
 .dside-foot .dnav-btn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;justify-content:center}
 .dmain{flex:1;min-width:0;display:flex;flex-direction:column;gap:16px;padding:26px 28px 46px;max-width:1200px;margin:0 auto;width:100%}
 .dhead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -281,7 +281,8 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
  .dmenu-btn svg{width:21px;height:21px}
  .dnavm-bd{display:block;position:fixed;inset:0;background:rgba(20,15,50,.46);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
  .dnavm-bd.show{opacity:1;pointer-events:auto}
- .dnavm{display:flex;flex-direction:column;gap:4px;position:fixed;top:0;inset-inline-start:0;width:min(300px,85vw);height:100%;height:100dvh;background:linear-gradient(185deg,#2b2360,#241d52 60%,#1e1845);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));z-index:80;overflow-y:auto;transform:translateX(105%);transition:transform .28s var(--e);box-shadow:-16px 0 40px rgba(20,15,50,.4)}
+ .dnavm{display:flex;flex-direction:column;gap:4px;position:fixed;top:0;inset-inline-start:0;width:min(300px,85vw);height:100%;height:100dvh;background:linear-gradient(185deg,#2b2360,#241d52 60%,#1e1845);color:#fff;padding:calc(16px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));z-index:80;overflow:hidden;transform:translateX(105%);transition:transform .28s var(--e);box-shadow:-16px 0 40px rgba(20,15,50,.4)}
+ .dnavm-nav{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:4px;scrollbar-width:none}
  .dnavm.open{transform:translateX(0)}
  .dnavm-head{display:flex;align-items:center;gap:10px;padding:0 4px 12px;margin-bottom:6px;border-bottom:1px solid rgba(255,255,255,.12)}
  .dnavm-head b{display:block;font-size:12.5px;font-weight:800;line-height:1.5}
@@ -292,7 +293,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
  .dnavm button:active{transform:scale(.97)}
  .dnavm .dnavm-x{width:34px;height:34px;flex:none;padding:0;margin-inline-start:auto;justify-content:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.16);border-radius:11px;color:#fff}
  .dnavm .dnavm-x svg{width:17px;height:17px}
- .dnavm .dnavm-back{margin-top:auto;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff}
+ .dnavm .dnavm-back{margin-top:auto;justify-content:center;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;flex:none}
  .dstats{grid-template-columns:1fr 1fr;gap:10px}
  .dstat{padding:13px 14px;border-radius:17px}
  .dstat b{font-size:22px}
@@ -653,11 +654,13 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div class="dhead-actions"><button class="dbtn" data-pub="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg> نشر جديد</button><div class="avatar" id="dash-avatar">م</div></div></div>
 <div class="dnavm" id="dnavm">
 <div class="dnavm-head"><div><b>كشافة مارمينا وأبي سيفين</b><small id="dnavm-stage">قائد مرحلة كشافة</small></div><button class="dnavm-x" id="dnavm-x" type="button" aria-label="قفل القائمة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="dnavm-nav">
 <button class="on" data-panel="ov"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg> نظرة عامة</button>
 <button data-panel="members"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c0-3.6 2.9-5.6 6.5-5.6s6.5 2 6.5 5.6"/><path d="M17 5.5a3 3 0 010 5.6M18 14.6c2.2.6 3.5 2.2 3.5 4.4"/></svg> الأعضاء</button>
 <button data-panel="posts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg> النشر</button>
 <button data-panel="library"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h5v16H5zM12 4h5v16h-5z"/><path d="M19 6l2 1-3 12-2-1"/></svg> المكتبة</button>
 <button data-panel="admins" id="navm-admins" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg> الأدمنز</button>
+</div>
 <button class="dnavm-back" id="dnavm-back" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6l-6 6 6 6"/></svg> رجوع للتطبيق</button>
 </div>
 <div class="dnavm-bd" id="dnavm-bd"></div>
