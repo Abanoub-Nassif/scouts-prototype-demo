@@ -687,7 +687,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div class="dtable dlist" style="padding:6px 16px 12px"><div id="lib-dash-list"></div></div>
 </div>
 <div class="dpanel" data-panel="admins">
-<div class="dtoolbar"><div class="dcard" style="flex:1;padding:12px 14px"><b style="font-size:12.5px;color:var(--navy)">الأدمنز</b><div class="meta" style="font-size:11px">كل أدمن مرحلة بيرفع لمرحلته بس، والأدمن الكبير بيشوف ويدير الكل</div></div><select class="dsel" id="adm-qr-stage" style="max-width:130px;display:none"><option value="all">كل المراحل</option><option value="a">أشبال</option><option value="k">كشافة</option><option value="m">متقدم</option></select><button class="dbtn ghost" id="adm-qr-pdf">تحميل QR الأدمنز PDF</button><button class="dbtn" id="adm-new">أدمن جديد</button></div>
+<div class="dtoolbar"><div class="dcard" style="flex:1;padding:12px 14px"><b style="font-size:12.5px;color:var(--navy)">الأدمنز</b><div class="meta" style="font-size:11px">كل أدمن مرحلة بيرفع لمرحلته بس، والأدمن الكبير بيشوف ويدير الكل</div></div><button class="dbtn ghost" id="adm-qr-pdf">تحميل QR الأدمنز PDF</button><button class="dbtn" id="adm-new">أدمن جديد</button></div>
 <div id="adm-list"></div>
 </div>
 </main>
@@ -1222,7 +1222,6 @@ function admCard(a,i){
  return `<div class="acd" style="animation-delay:${Math.min(i*50,250)}ms"><div class="top2">${pho(a)}<div><b>${a.n}</b><span class="rtag ${a.role==='owner'?'own':(a.role==='super'?'gold':'')}">${admRole(a)}</span></div></div><div class="inf"><div class="kv"><div>ميلاده <b>${dDate(a.bd)}</b></div><div>السن <b>${age} سنة</b></div><div>الموبايل <b dir="ltr">${a.phone||'—'}</b></div></div><div class="qrs">${qrSVG(adminMe(a))}</div></div><div class="acts">${ac.join('')}</div></div>`}
 function renderAdmins(){
  const sup=ADMINS.filter(a=>a.role!=='stage'),st=ADMINS.filter(a=>a.role==='stage');
- const qs=$d('#adm-qr-stage');if(qs)qs.style.display=isSup()?'':'none';
  let i=0;
  $d('#adm-list').innerHTML=`<div class="ahd">الأدمنز الكبار <em>${sup.length}</em></div><div class="agrid">${sup.map(a=>admCard(a,i++)).join('')}</div><div class="ahd">أدمنز المراحل <em>${st.length}</em></div><div class="agrid">${st.map(a=>admCard(a,i++)).join('')||'<div class="dempty">لسه مفيش</div>'}</div>`}
 let admEdit=null,admPhoto='';
@@ -1303,7 +1302,7 @@ async function memberCardURL(m,bw){
  x.direction='ltr';x.fillText(m.id+(m.phone?' · '+m.phone:''),W/2,y+134);
  return c.toDataURL('image/jpeg',.95);
 }
-function admScope(){const sup=isSup();const k=sup?($d('#adm-qr-stage')?$d('#adm-qr-stage').value:'all'):skey(me&&me.s);return ADMINS.filter(a=>k==='all'?true:(a.role==='stage'&&a.s===k)).slice().sort((a,b)=>(a.role==='stage'?1:0)-(b.role==='stage'?1:0)||a.n.localeCompare(b.n,'ar'))}
+function admScope(){const k=isSup()?dSF:skey(me&&me.s);return ADMINS.filter(a=>k==='all'?true:(a.role==='stage'&&a.s===k)).slice().sort((a,b)=>(a.role==='stage'?1:0)-(b.role==='stage'?1:0)||a.n.localeCompare(b.n,'ar'))}
 async function adminCardURL(a,bw){
  try{await Promise.all([document.fonts.load('800 40px "Noto Kufi Arabic"'),document.fonts.load('700 26px "Noto Kufi Arabic"'),document.fonts.load('600 22px "Noto Kufi Arabic"')])}catch(e){}
  const W=750,H=1110,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
@@ -1354,7 +1353,7 @@ function qrfGo(bw){
  let list,fname;
  let cardFn=memberCardURL;
  if(kind==='all'){list=dMy().slice().sort((a,b)=>a.n.localeCompare(b.n,'ar'));fname='QR-كل-الأعضاء'+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
- else if(kind==='admins'){list=admScope();cardFn=adminCardURL;const st=$d('#adm-qr-stage');fname='QR-الأدمنز'+(isSup()&&st&&st.value!=='all'?'-'+DST[st.value]:'')+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
+ else if(kind==='admins'){list=admScope();cardFn=adminCardURL;fname='QR-الأدمنز'+(isSup()&&dSF!=='all'?'-'+DST[dSF]:'')+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
  else if(kind==='admin'){const a=ADMINS.find(x=>x.id===id);list=a?[a]:[];cardFn=adminCardURL;fname='QR-'+(a?a.n:'أدمن')+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
  else{const m=MEMBERS.find(x=>x.id===id);list=m?[m]:[];fname='QR-'+(m?m.n:'عضو')+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
  if(!list.length){toast('مفيش حد في الاختيار ده');return}
