@@ -1080,8 +1080,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')$$d('.modal.show').f
 function syncCaptain(){
  const cap=!!(me&&(me.r==='captain'||me.r==='super'||me.r==='owner'));
  const bl=$('#cap-block');if(bl)bl.style.display=cap?'flex':'none';
- const ct=$('#prof-cap');if(ct){ct.style.display=cap?'inline-block':'none';ct.textContent=me.r==='owner'?'المالك':(me.r==='super'?'أدمن كبير':lw(gOf(me)))}
- const t=$('#cap-title');if(t)t.textContent=me.r==='owner'?'المالك':(me.r==='super'?'الأدمن الكبير':stageRole(gOf(me),me.s||'كشافة'));
+ const ct=$('#prof-cap');if(ct){ct.style.display=cap?'inline-block':'none';ct.textContent=me.r==='owner'?bigRole('owner',gOf(me)):(me.r==='super'?bigRole('super',gOf(me)):lw(gOf(me)))}
+ const t=$('#cap-title');if(t)t.textContent=me.r==='owner'?bigRole('owner',gOf(me)):(me.r==='super'?(gOf(me)==='f'?'الأدمن الكبيرة':'الأدمن الكبير'):stageRole(gOf(me),me.s||'كشافة'));
  const cs=$('#cap-sub');if(cs)cs.textContent=isSup()?'تدير كل المراحل والأدمنز':'عندك صلاحية النشر وإدارة الأعضاء';
 }
 const _goDash=go;
@@ -1191,7 +1191,8 @@ const ADMINS=[
  {id:'AD-005',g:'m',n:'بولا نادر',role:'stage',s:'m',phone:'01033334444',bd:'1996-08-21',photo:''},
  {id:'AD-006',g:'f',n:'مارينا سمير',role:'stage',s:'a',phone:'01044445555',bd:'1999-11-02',photo:''}];
 function adminMe(a){return{n:a.n,g:a.g,s:a.role==='stage'?DST[a.s]:'كل المراحل',i:a.id,r:a.role==='stage'?'captain':a.role}}
-function admRole(a){return a.role==='stage'?stageRole(gOf(a),DST[a.s]):(a.role==='owner'?'المالك':'أدمن كبير')}
+function bigRole(r,g){return r==='owner'?(g==='f'?'المالكة':'المالك'):(g==='f'?'أدمن كبيرة':'أدمن كبير')}
+function admRole(a){return a.role==='stage'?stageRole(gOf(a),DST[a.s]):bigRole(a.role,gOf(a))}
 function pho(a,cls){const st=a.photo?`style="background-image:url(${a.photo})"`:'';return `<div class="pho ${cls||''}" ${st}>${a.photo?'':(a.n.trim()[0]||'')}</div>`}
 $('#demo-acc').innerHTML=[['المالك','المالك'],['الأدمن الكبير','أدمن كبير'],['مينا جرجس','قائد كشافة'],['جورج ميلاد','قائد أشبال'],['بولا نادر','قائد متقدم'],['مارينا سمير','شفتان أشبال']].map(([n,t])=>`<button type="button" data-fill="${n}">${t}</button>`).join('');
 $('#demo-acc').addEventListener('click',e=>{const b=e.target.closest('[data-fill]');if(!b)return;$('#login-name').value=b.dataset.fill;$('#login-pass').value='scout123'});
@@ -1199,9 +1200,9 @@ function canManage(a){if(!me)return false;if(a.id===me.i)return false;if(a.role=
 function applyRole(){
  const sup=isSup(),r=me&&me.r;
  const g=gOf(me);
- const lbl=r==='owner'?'المالك':(sup?'الأدمن الكبير':stageRole(g,me.s||'كشافة'));
+ const lbl=r==='owner'?bigRole('owner',g):(sup?(g==='f'?'الأدمن الكبيرة':'الأدمن الكبير'):stageRole(g,me.s||'كشافة'));
  $d('#d-stage-lbl').textContent=lbl;$d('#d-top-s').textContent=lbl;if($d('#dnavm-stage'))$d('#dnavm-stage').textContent=lbl;
- const t=sup?'لوحة الأدمن الكبير':(g==='f'?'لوحة الشفتان':'لوحة القائد');$d('#d-top-t').textContent=t;$d('#d-side-sub').textContent=t;
+ const t=sup?(g==='f'?'لوحة الأدمن الكبيرة':'لوحة الأدمن الكبير'):(g==='f'?'لوحة الشفتان':'لوحة القائد');$d('#d-top-t').textContent=t;$d('#d-side-sub').textContent=t;
  $d('#d-posts-t').textContent=sup?'كل المنشورات':'منشورات مرحلة '+(me.s||'كشافة');
  $d('#d-posts-s').textContent=sup?'اختار المرحلة اللي تنشر لها':'أي حاجة تنشرها هنا بتوصل لأعضاء '+(me.s||'كشافة')+' بس';
  $d('#post-sub').textContent=sup?'اختار المرحلة اللي هيوصلها':'بيوصل لأعضاء مرحلة '+(me.s||'كشافة')+' بس';
