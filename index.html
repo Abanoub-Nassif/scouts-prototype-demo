@@ -531,7 +531,8 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
  .seg button{padding:9px 4px;font-size:11.5px;gap:4px}
  .seg button svg{width:13px;height:13px;flex:none}
  .msheet{padding:16px 14px calc(20px + env(safe-area-inset-bottom))}
- .recrow{flex-wrap:wrap}
+ .recrow{flex-wrap:nowrap}
+ .recrow .dbtn{padding:0 8px;font-size:12px;min-width:0}
  .mfoot{gap:7px}
 }
 @media(max-width:360px){
@@ -686,7 +687,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div class="dtable dlist" style="padding:6px 16px 12px"><div id="lib-dash-list"></div></div>
 </div>
 <div class="dpanel" data-panel="admins">
-<div class="dtoolbar"><div class="dcard" style="flex:1;padding:12px 14px"><b style="font-size:12.5px;color:var(--navy)">الأدمنز</b><div class="meta" style="font-size:11px">كل أدمن مرحلة بيرفع لمرحلته بس، والأدمن الكبير بيشوف ويدير الكل</div></div><button class="dbtn" id="adm-new">أدمن جديد</button></div>
+<div class="dtoolbar"><div class="dcard" style="flex:1;padding:12px 14px"><b style="font-size:12.5px;color:var(--navy)">الأدمنز</b><div class="meta" style="font-size:11px">كل أدمن مرحلة بيرفع لمرحلته بس، والأدمن الكبير بيشوف ويدير الكل</div></div><select class="dsel" id="adm-qr-stage" style="max-width:130px;display:none"><option value="all">كل المراحل</option><option value="a">أشبال</option><option value="k">كشافة</option><option value="m">متقدم</option></select><button class="dbtn ghost" id="adm-qr-pdf">تحميل QR الأدمنز PDF</button><button class="dbtn" id="adm-new">أدمن جديد</button></div>
 <div id="adm-list"></div>
 </div>
 </main>
@@ -703,7 +704,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div class="dfield" id="post-aud-wrap" style="display:none"><label>مين يشوف المنشور</label><div class="seg" id="post-aud"><button class="on" data-a="all">للكل</button><button data-a="stage">مرحلة معينة</button><button data-a="admins">للأدمنز بس</button></div></div>
 <div class="dfield" id="post-rec-wrap" style="display:none"><label>الصوت</label><div class="recbox">
 <div id="rec-idle"><div class="recrow"><button type="button" class="dbtn recbtn" id="rec-start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/></svg> سجّل بالمايك</button><button type="button" class="dbtn ghost" id="rec-upload"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg> ارفع ملف</button></div><div class="rechint" style="margin-top:10px">سجّل صوتك من هنا أو ارفع ملف صوت جاهز</div></div>
-<div id="rec-live" style="display:none"><div class="reclive"><i></i><span id="rec-time">0:00</span></div><div class="recrow" style="margin-top:12px"><button type="button" class="dbtn" id="rec-stop">إيقاف التسجيل</button></div></div>
+<div id="rec-live" style="display:none"><div class="reclive"><i></i><span id="rec-time">0:00</span></div><div class="recrow" style="margin-top:12px"><button type="button" class="dbtn recbtn" id="rec-stop">إيقاف التسجيل</button><button type="button" class="dbtn ghost" id="rec-cancel">إلغاء</button></div></div>
 <div id="rec-done" class="recdone" style="display:none"><audio id="rec-audio" controls></audio><div class="rechint" id="rec-info" style="margin:8px 0"></div><div class="recrow"><button type="button" class="dbtn ghost" id="rec-again">إعادة التسجيل</button><button type="button" class="dbtn ghost" id="rec-replace">استبدال بملف</button><button type="button" class="dbtn ghost" id="rec-clear" style="flex:0 0 46px;padding:0;color:#c0392b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div></div>
 </div></div>
 <div class="dfield" id="post-file-wrap" style="display:none"><label>الملف</label><div class="mdrop" id="post-drop"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><div id="post-file-name" style="margin-top:4px">اختار ملف</div><small id="post-file-hint">PDF بس</small></div><input type="file" id="post-file" hidden></div>
@@ -1175,6 +1176,7 @@ async function recStart(){
  recTm=setInterval(()=>{recSec++;$d('#rec-time').textContent=fmt(recSec)},1000)}
 $d('#rec-start').addEventListener('click',recStart);
 $d('#rec-stop').addEventListener('click',()=>{if(recMR&&recMR.state!=='inactive')recMR.stop()});
+$d('#rec-cancel').addEventListener('click',()=>{recReset();toast('اتلغى التسجيل')});
 $d('#rec-again').addEventListener('click',()=>{recReset();recStart()});
 $d('#rec-upload').addEventListener('click',()=>$d('#post-file').click());
 $d('#rec-replace').addEventListener('click',()=>$d('#post-file').click());
@@ -1214,12 +1216,13 @@ function renderStageF(){const el=$d('#dstagef');el.innerHTML=[['all','كل ال�
 $d('#dstagef').addEventListener('click',e=>{const b=e.target.closest('[data-sf]');if(!b)return;dSF=b.dataset.sf;renderStageF();renderDash()});
 function admCard(a,i){
  const age=dAge(a.bd);
- const ac=[`<button class="dbtn ghost" data-acard="${a.id}">الكارت</button>`];
+ const ac=[`<button class="dbtn ghost" data-acard="${a.id}">الكارت</button>`,` <button class="dbtn ghost" data-aqr="${a.id}">QR PDF</button>`];
  if(canManage(a)||a.id===(me&&me.i))ac.push(`<button class="dbtn ghost" data-aedit="${a.id}">تعديل</button>`);
  if(canManage(a))ac.push(`<button class="ddel" data-del="adm:${a.id}" aria-label="مسح">${TRASH}</button>`);
  return `<div class="acd" style="animation-delay:${Math.min(i*50,250)}ms"><div class="top2">${pho(a)}<div><b>${a.n}</b><span class="rtag ${a.role==='owner'?'own':(a.role==='super'?'gold':'')}">${admRole(a)}</span></div></div><div class="inf"><div class="kv"><div>ميلاده <b>${dDate(a.bd)}</b></div><div>السن <b>${age} سنة</b></div><div>الموبايل <b dir="ltr">${a.phone||'—'}</b></div></div><div class="qrs">${qrSVG(adminMe(a))}</div></div><div class="acts">${ac.join('')}</div></div>`}
 function renderAdmins(){
  const sup=ADMINS.filter(a=>a.role!=='stage'),st=ADMINS.filter(a=>a.role==='stage');
+ const qs=$d('#adm-qr-stage');if(qs)qs.style.display=isSup()?'':'none';
  let i=0;
  $d('#adm-list').innerHTML=`<div class="ahd">الأدمنز الكبار <em>${sup.length}</em></div><div class="agrid">${sup.map(a=>admCard(a,i++)).join('')}</div><div class="ahd">أدمنز المراحل <em>${st.length}</em></div><div class="agrid">${st.map(a=>admCard(a,i++)).join('')||'<div class="dempty">لسه مفيش</div>'}</div>`}
 let admEdit=null,admPhoto='';
@@ -1300,7 +1303,32 @@ async function memberCardURL(m,bw){
  x.direction='ltr';x.fillText(m.id+(m.phone?' · '+m.phone:''),W/2,y+134);
  return c.toDataURL('image/jpeg',.95);
 }
-async function makeQrPdf(list,bw,fname){
+function admScope(){const sup=isSup();const k=sup?($d('#adm-qr-stage')?$d('#adm-qr-stage').value:'all'):skey(me&&me.s);return ADMINS.filter(a=>k==='all'?true:(a.role==='stage'&&a.s===k)).slice().sort((a,b)=>(a.role==='stage'?1:0)-(b.role==='stage'?1:0)||a.n.localeCompare(b.n,'ar'))}
+async function adminCardURL(a,bw){
+ try{await Promise.all([document.fonts.load('800 40px "Noto Kufi Arabic"'),document.fonts.load('700 26px "Noto Kufi Arabic"'),document.fonts.load('600 22px "Noto Kufi Arabic"')])}catch(e){}
+ const W=750,H=1110,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+ const navy=bw?'#000':'#2d2563',gold=bw?'#000':'#7d5d14',mut=bw?'#000':'#4b5470';
+ x.fillStyle='#fff';x.fillRect(0,0,W,H);if(!bw){x.fillStyle='#fffaf0';x.fillRect(0,0,W,H)}
+ const rr=(a2,b2,w,h,r)=>{x.beginPath();x.moveTo(a2+r,b2);x.arcTo(a2+w,b2,a2+w,b2+h,r);x.arcTo(a2+w,b2+h,a2,b2+h,r);x.arcTo(a2,b2+h,a2,b2,r);x.arcTo(a2,b2,a2+w,b2,r);x.closePath()};
+ if(!bw){x.save();rr(16,16,W-32,H-32,36);x.clip();const g=x.createLinearGradient(0,16,W,214);g.addColorStop(0,'#4a3d99');g.addColorStop(1,'#2d2563');x.fillStyle=g;x.fillRect(16,16,W-32,198);x.restore()}
+ x.lineWidth=6;x.strokeStyle=bw?'#000':'#2d2563';rr(16,16,W-32,H-32,36);x.stroke();
+ x.textAlign='center';x.direction='rtl';
+ x.fillStyle=bw?'#000':'#fff';x.font='700 30px "Noto Kufi Arabic",sans-serif';x.fillText('كشافة مارمينا وأبي سيفين',W/2,88);
+ const lg=await loadLogo(bw);if(lg)x.drawImage(lg,W/2-72,108,144,144);
+ const am=adminMe(a);const q=qrcode(0,'M');q.addData(enc(am));q.make();const n=q.getModuleCount(),Z=Math.floor(410/(n+4)),Q=Z*(n+4),ox=(W-Q)/2,oy=288;
+ x.fillStyle='#fff';x.fillRect(ox-14,oy-14,Q+28,Q+28);
+ x.lineWidth=3;x.strokeStyle=bw?'#000':'#d8cba8';x.strokeRect(ox-14,oy-14,Q+28,Q+28);
+ x.fillStyle=bw?'#000':'#14274a';
+ for(let yy=0;yy<n;yy++)for(let xx=0;xx<n;xx++)if(q.isDark(yy,xx))x.fillRect(ox+(xx+2)*Z,oy+(yy+2)*Z,Z,Z);
+ const y=oy+Q+76;
+ x.fillStyle=navy;x.font='800 40px "Noto Kufi Arabic",sans-serif';x.fillText(ttl(a)+a.n,W/2,y);
+ x.fillStyle=gold;x.font='700 27px "Noto Kufi Arabic",sans-serif';x.fillText(admRole(a),W/2,y+46);
+ x.fillStyle=mut;x.font='600 22px "Noto Kufi Arabic",sans-serif';x.fillText('الفريق: '+am.s,W/2,y+88);
+ x.fillText('السن: '+dAge(a.bd)+' سنة',W/2,y+126);
+ x.direction='ltr';x.fillText(a.id+(a.phone?' · '+a.phone:''),W/2,y+164);
+ return c.toDataURL('image/jpeg',.95);
+}
+async function makeQrPdf(list,bw,fname,cardFn){
  try{
   toast('بيجهّز الـPDF…');
   await loadJsPDF();
@@ -1309,7 +1337,7 @@ async function makeQrPdf(list,bw,fname){
   for(let i=0;i<list.length;i++){
    if(i>0&&i%4===0)doc.addPage();
    const col=i%2,row=Math.floor((i%4)/2);
-   const url=await memberCardURL(list[i],bw);
+   const url=await (cardFn||memberCardURL)(list[i],bw);
    doc.addImage(url,'JPEG',ML+col*(CW+GW),ML+row*(CH+GW),CW,CH);
   }
   doc.save(fname);
@@ -1318,19 +1346,24 @@ async function makeQrPdf(list,bw,fname){
 }
 function openQrPdf(kind,id){
  qrfCtx={kind:kind,id:id};
- $d('#qrf-sub').textContent='اختار نسخة الطباعة — '+(kind==='all'?('كل الأعضاء ('+dMy().length+' عضو)'):'كارت عضو واحد');
+ $d('#qrf-sub').textContent='اختار نسخة الطباعة — '+(kind==='all'?('كل الأعضاء ('+dMy().length+' عضو)'):kind==='admins'?('الأدمنز ('+admScope().length+' أدمن)'):kind==='admin'?'كارت أدمن واحد':'كارت عضو واحد');
  openM('modal-qrpdf');
 }
 function qrfGo(bw){
  if(!qrfCtx)return;const kind=qrfCtx.kind,id=qrfCtx.id;closeM('modal-qrpdf');
  let list,fname;
+ let cardFn=memberCardURL;
  if(kind==='all'){list=dMy().slice().sort((a,b)=>a.n.localeCompare(b.n,'ar'));fname='QR-كل-الأعضاء'+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
+ else if(kind==='admins'){list=admScope();cardFn=adminCardURL;const st=$d('#adm-qr-stage');fname='QR-الأدمنز'+(isSup()&&st&&st.value!=='all'?'-'+DST[st.value]:'')+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
+ else if(kind==='admin'){const a=ADMINS.find(x=>x.id===id);list=a?[a]:[];cardFn=adminCardURL;fname='QR-'+(a?a.n:'أدمن')+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
  else{const m=MEMBERS.find(x=>x.id===id);list=m?[m]:[];fname='QR-'+(m?m.n:'عضو')+(bw?'-ابيض-واسود':'-ملون')+'.pdf'}
- if(!list.length){toast('مفيش أعضاء في الاختيار ده');return}
- makeQrPdf(list,bw,fname);
+ if(!list.length){toast('مفيش حد في الاختيار ده');return}
+ makeQrPdf(list,bw,fname,cardFn);
 }
 $d('#mem-qr-pdf').addEventListener('click',()=>openQrPdf('all'));
 $d('#md-qr').addEventListener('click',()=>{if(mdCur)openQrPdf('one',mdCur.id)});
+$d('#adm-qr-pdf').addEventListener('click',()=>openQrPdf('admins'));
+document.addEventListener('click',e=>{const q=e.target.closest('[data-aqr]');if(q){openQrPdf('admin',q.dataset.aqr)}});
 $d('#qrf-color').addEventListener('click',()=>qrfGo(false));
 $d('#qrf-bw').addEventListener('click',()=>qrfGo(true));
 $d('#acard-share').addEventListener('click',async()=>{if(!acardA)return;const f=await cardFile();try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'كارت '+acardA.n});return}}catch(e){if(e&&e.name==='AbortError')return}saveF(f);toast('اتحمّل الكارت، ابعته للأدمن')});
