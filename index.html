@@ -1041,7 +1041,7 @@ function saveMember(){
  const n=$d('#mf-name').value.trim();
  if(!n){toast('اكتب اسم العضو');$d('#mf-name').focus();return}
  const ph=$d('#mf-phone').value.trim(),dph=$d('#mf-dadph').value.trim(),mph=$d('#mf-momph').value.trim();
- if(!ph&&!dph&&!mph){toast('اكتب رقم العضو أو رقم الأب أو الأم');$d('#mf-phone').focus();return}
+ if(!dph&&!mph){toast('لازم رقم واحد على الأقل من أولياء الأمور: الأب أو الأم');$d('#mf-dadph').focus();return}
  const v={n:n,g:segGet('mf-g')||'m',bd:$d('#mf-bd').value,phone:$d('#mf-phone').value.trim(),join:$d('#mf-join').value,dad:$d('#mf-dad').value.trim(),dadPh:$d('#mf-dadph').value.trim(),mom:$d('#mf-mom').value.trim(),momPh:$d('#mf-momph').value.trim(),addr:$d('#mf-addr').value.trim(),notes:$d('#mf-notes').value.trim()};
  if(editId){const m=MEMBERS.find(x=>x.id===editId);if(m){Object.assign(m,v);if(isSup())m.s=$d('#mf-stage').value||m.s}toast('اتحفظ ✓')}
  else{MEMBERS.push(Object.assign({id:'SC-'+(1048+MEMBERS.length),s:$d('#mf-stage').value||'k'},v));toast('العضو اتضاف ✓')}
