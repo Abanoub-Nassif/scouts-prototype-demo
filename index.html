@@ -451,6 +451,26 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 
 .seg{display:flex;gap:8px}.seg button{flex:1;border:1.5px solid rgba(45,37,99,.14);background:#fff;border-radius:13px;padding:11px;font-family:inherit;font-weight:800;font-size:13px;color:var(--muted);cursor:pointer;transition:all .2s}
 .seg button.on{background:var(--navy2);border-color:var(--navy2);color:#fff}
+#post-type{position:relative;gap:4px;background:#fff;border:1.5px solid rgba(45,37,99,.14);border-radius:15px;padding:4px}
+#post-type .seg-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:11px;background:var(--navy2);box-shadow:0 5px 12px rgba(74,61,153,.3);transition:left .3s var(--e),width .3s var(--e);pointer-events:none}
+#post-type button{position:relative;z-index:1;border:0;background:transparent;box-shadow:none}
+#post-type button.on{background:transparent;color:#fff}
+@media(min-width:901px){
+ .dside{width:228px;padding:18px 12px;gap:13px}
+ .dmain{max-width:940px;padding:20px 22px 40px;gap:12px}
+ .dhead h1{font-size:19px}
+ .dbtn{height:40px;padding:0 14px;font-size:12.5px;border-radius:12px}
+ .dstats{gap:10px}
+ .dstat{padding:11px 12px;border-radius:15px;gap:5px}
+ .dstat b{font-size:21px}
+ .dstat .ic{width:30px;height:30px;border-radius:9px}
+ .dgrid{gap:11px}
+ .dcard{padding:12px 13px;border-radius:15px}
+ .dsearch{height:40px}
+ .dthead,.dmrow{padding:9px 13px}
+ .dnav-btn{padding:10px 11px;font-size:12.5px}
+ .msheet{max-width:520px}
+}
 .cropbox{position:relative;width:300px;height:300px;margin:6px auto 14px;border-radius:22px;overflow:hidden;background:#111;touch-action:none;cursor:grab;max-width:100%}
 .cropbox canvas{width:100%;height:100%;display:block}
 .cropring{position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 50%,transparent 138px,rgba(0,0,0,.55) 139px)}
@@ -638,7 +658,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div class="modal" id="modal-post"><div class="modal-bg" data-close="modal-post"></div><div class="msheet">
 <div class="mhead"><div><h2>نشر جديد</h2><div class="msub" id="post-sub">بيوصل لأعضاء مرحلة كشافة بس</div></div><button class="mx" data-close="modal-post"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <div class="mform">
-<div class="seg" id="post-type"><button class="on" data-t="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg> خبر</button><button data-t="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg> ملف</button><button data-t="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg> صوتية</button><button data-t="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg> فيديو</button></div>
+<div class="seg" id="post-type"><span class="seg-ind" id="post-type-ind"></span><button class="on" data-t="news"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg> خبر</button><button data-t="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg> ملف</button><button data-t="audio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V6l10-2v11"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="15" r="2.5"/></svg> صوتية</button><button data-t="video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3z"/></svg> فيديو</button></div>
 <div class="dfield"><label>العنوان</label><div class="dinput"><input id="post-title" placeholder="اكتب عنوان الخبر" autocomplete="off"></div></div>
 <div class="dfield"><label>التفاصيل (اختياري)</label><textarea class="dta" id="post-desc" placeholder="تفاصيل قصيرة تظهر تحت العنوان"></textarea></div>
 <div class="dfield" id="post-rec-wrap" style="display:none"><label>الصوت</label><div class="recbox">
@@ -646,7 +666,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
 <div id="rec-live" style="display:none"><div class="reclive"><i></i><span id="rec-time">0:00</span></div><div class="recrow" style="margin-top:12px"><button type="button" class="dbtn" id="rec-stop">إيقاف التسجيل</button></div></div>
 <div id="rec-done" class="recdone" style="display:none"><audio id="rec-audio" controls></audio><div class="rechint" id="rec-info" style="margin:8px 0"></div><div class="recrow"><button type="button" class="dbtn ghost" id="rec-again">إعادة التسجيل</button><button type="button" class="dbtn ghost" id="rec-replace">استبدال بملف</button><button type="button" class="dbtn ghost" id="rec-clear" style="flex:0 0 46px;padding:0;color:#c0392b"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button></div></div>
 </div></div>
-<div class="dfield" id="post-file-wrap" style="display:none"><label>الملف</label><div class="mdrop" id="post-drop"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><div id="post-file-name" style="margin-top:4px">اختار ملف</div><small>PDF أو صورة أو صوت</small></div><input type="file" id="post-file" hidden></div>
+<div class="dfield" id="post-file-wrap" style="display:none"><label>الملف</label><div class="mdrop" id="post-drop"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg><div id="post-file-name" style="margin-top:4px">اختار ملف</div><small id="post-file-hint">PDF بس</small></div><input type="file" id="post-file" hidden></div>
 <label class="pinrow"><input type="checkbox" id="post-pin"> تثبيت في الرئيسية عند الأعضاء</label>
 <div class="dfield"><label>المرحلة</label><div class="dinput"><select id="post-stage" class="dsel"></select></div></div>
 </div>
@@ -924,8 +944,9 @@ function setPanel(p){dPanel=p;
 function openM(id){const m=$d('#'+id);if(!m)return;m.classList.add('show');document.body.style.overflow='hidden'}
 function closeM(id){const m=$d('#'+id);if(!m)return;m.classList.remove('show');document.body.style.overflow=''}
 function fillStageSel(sel,withAll,cur){const o=[['a','أشبال'],['k','كشافة'],['m','متقدم']];if(withAll)o.push(['all','للكل']);if(isSup()){sel.innerHTML=o.map(([k,t])=>`<option value="${k}">${t}</option>`).join('');sel.disabled=false;sel.value=cur&&o.some(x=>x[0]===cur)?cur:(dSF!=='all'?dSF:'k')}else{const k=skey(me&&me.s);sel.innerHTML=`<option value="${k}">${DST[k]||'كشافة'}</option>`;sel.value=k;sel.disabled=true}}
-function openPublish(t){fillStageSel($d('#post-stage'),true);$d('#post-pin').checked=false;setPostType(t==='file'?'file':(t||'news'));$d('#post-title').value='';$d('#post-desc').value='';$d('#post-file-name').textContent='اختار ملف';postFile=null;postObj=null;openM('modal-post');setTimeout(()=>$d('#post-title').focus(),260)}
-function setPostType(t){postType=t;$$d('#post-type button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$d('#post-file-wrap').style.display=(t==='news'||t==='audio')?'none':'flex';$d('#post-rec-wrap').style.display=t==='audio'?'block':'none';recReset();$d('#post-file-name').textContent=t==='audio'?'اختار ملف صوتي':(t==='video'?'اختار فيديو':'اختار ملف PDF');$d('#post-file').accept=t==='audio'?'audio/*':(t==='video'?'video/*':'application/pdf,image/*');$d('#post-title').placeholder=t==='news'?'اكتب عنوان الخبر':'اسم الملف';postFile=null;postObj=null}
+function openPublish(t){fillStageSel($d('#post-stage'),true);$d('#post-pin').checked=false;setPostType(t==='file'?'file':(t||'news'));$d('#post-title').value='';$d('#post-desc').value='';$d('#post-file-name').textContent='اختار ملف';postFile=null;postObj=null;openM('modal-post');setTimeout(()=>{const ind=$d('#post-type-ind');if(ind){ind.style.transition='none';segIndPos();requestAnimationFrame(()=>{ind.style.transition=''})}$d('#post-title').focus()},260)}
+function segIndPos(){const ind=$d('#post-type-ind');if(!ind)return;const b=$d('#post-type button.on');if(!b){ind.style.width='0';return}ind.style.left=b.offsetLeft+'px';ind.style.width=b.offsetWidth+'px'}
+function setPostType(t){postType=t;$$d('#post-type button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));segIndPos();$d('#post-file-wrap').style.display=(t==='news'||t==='audio')?'none':'flex';$d('#post-rec-wrap').style.display=t==='audio'?'block':'none';recReset();$d('#post-file-name').textContent=t==='audio'?'اختار ملف صوتي':(t==='video'?'اختار فيديو':'اختار ملف PDF');const fh=$d('#post-file-hint');if(fh)fh.textContent=t==='video'?'فيديو بس':'PDF بس';$d('#post-file').accept=t==='audio'?'audio/*':(t==='video'?'video/*':'application/pdf');$d('#post-title').placeholder=t==='news'?'اكتب عنوان الخبر':'اسم الملف';postFile=null;postObj=null}
 function fsz(n){return n>=1048576?(n/1048576).toFixed(1).replace('.0','')+' ميجا':Math.max(1,Math.round(n/1024))+' كيلو'}
 function sendPost(){
  const t=$d('#post-title').value.trim();
@@ -989,8 +1010,9 @@ $d('#md-edit').addEventListener('click',()=>{const m=mdCur;closeM('modal-member'
 $d('#mf-save').addEventListener('click',saveMember);
 $d('#post-send').addEventListener('click',sendPost);
 $d('#post-type').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setPostType(b.dataset.t)});
+window.addEventListener('resize',()=>{const mp=$d('#modal-post');if(mp&&mp.classList.contains('show'))segIndPos()});
 $d('#post-drop').addEventListener('click',()=>$d('#post-file').click());
-$d('#post-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;postFile=f.name;postObj=f;if(postType==='audio'){recDur=0;recShow(f);if(!$d('#post-title').value.trim())$d('#post-title').value=f.name.replace(/\.[^.]+$/,'');return}$d('#post-file-name').textContent=f.name;if(!$d('#post-title').value.trim())$d('#post-title').value=f.name.replace(/\.[^.]+$/,'')});
+$d('#post-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(postType==='file'&&f.type!=='application/pdf'){toast('اختار ملف PDF بس');e.target.value='';return}if(postType==='video'&&f.type.indexOf('video/')!==0){toast('اختار ملف فيديو بس');e.target.value='';return}if(postType==='audio'&&f.type.indexOf('audio/')!==0){toast('اختار ملف صوتي بس');e.target.value='';return}postFile=f.name;postObj=f;if(postType==='audio'){recDur=0;recShow(f);if(!$d('#post-title').value.trim())$d('#post-title').value=f.name.replace(/\.[^.]+$/,'');return}$d('#post-file-name').textContent=f.name;if(!$d('#post-title').value.trim())$d('#post-title').value=f.name.replace(/\.[^.]+$/,'')});
 $d('#mem-search').addEventListener('input',renderMembers);
 if($d('#mf-stage'))$d('#mf-stage').addEventListener('change',syncPhoneNote);
 $d('#mem-list').addEventListener('click',e=>{const r=e.target.closest('[data-mid]');if(r)openMember(r.dataset.mid)});
