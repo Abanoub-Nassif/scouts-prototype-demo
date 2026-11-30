@@ -116,6 +116,26 @@ h3{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.5}.meta{font
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .empty{padding:22px;text-align:center;color:var(--muted);font-size:13px}
 .i{vertical-align:middle;flex:none}
+.madeby{direction:ltr;text-align:center;font-size:10.5px;font-weight:600;color:var(--muted);padding:10px 0 2px;margin-top:auto;opacity:.8;letter-spacing:.2px}
+.madeby .hb{display:inline-block;color:#e5484d;font-size:12px;filter:drop-shadow(0 1px 2px rgba(229,72,77,.35));animation:hbeat 2.6s var(--e) infinite;transform-origin:center}
+#boot{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#fffaf0,#f7ead0 45%,#efd9ab);overflow:hidden;transition:opacity .55s ease,visibility .55s}
+#boot.off{opacity:0;visibility:hidden;pointer-events:none}
+#boot .bbl{position:absolute;border-radius:50%;opacity:.55;animation:bfloat 9s ease-in-out infinite}
+#boot .b1{width:260px;height:260px;top:-70px;inset-inline-start:-60px;background:radial-gradient(circle at 35% 35%,rgba(74,61,153,.5),rgba(74,61,153,0) 70%)}
+#boot .b2{width:300px;height:300px;bottom:-90px;inset-inline-end:-70px;background:radial-gradient(circle at 60% 60%,rgba(201,162,74,.55),rgba(201,162,74,0) 70%);animation-delay:-3s}
+#boot .b3{width:190px;height:190px;top:38%;inset-inline-end:12%;background:radial-gradient(circle at 50% 50%,rgba(45,37,99,.4),rgba(45,37,99,0) 70%);animation-delay:-6s}
+@keyframes bfloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-22px) scale(1.06)}}
+#boot .bin{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;animation:bfade .8s var(--e) both}
+@keyframes bfade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+#boot .bmark{width:74px;height:74px;border-radius:24px;background:linear-gradient(150deg,#4a3d99,#2d2563);display:grid;place-items:center;box-shadow:0 16px 34px rgba(45,37,99,.32);color:#fff;font-size:34px;line-height:1}
+#boot .bin>b{font-size:16.5px;color:#2d2563;font-weight:800;font-family:'Noto Kufi Arabic',sans-serif}
+#boot .bin>span{font-size:11px;color:#7b8194;font-weight:600}
+#boot .bbar{width:130px;height:4px;border-radius:99px;background:rgba(45,37,99,.12);overflow:hidden}
+#boot .bbar i{display:block;height:100%;width:40%;border-radius:99px;background:linear-gradient(90deg,#c9a24a,#4a3d99);animation:bbar 1.15s ease-in-out infinite}
+@keyframes bbar{0%{transform:translateX(170%)}100%{transform:translateX(-280%)}}
+@keyframes hbeat{0%,100%{transform:scale(1)}10%{transform:scale(1.22)}20%{transform:scale(1)}30%{transform:scale(1.14)}40%{transform:scale(1)}}
+.dmadeby{direction:ltr;text-align:center;font-size:10.5px;font-weight:600;color:var(--muted);padding:18px 0 4px;opacity:.75;letter-spacing:.2px}
+.dmadeby .hb{display:inline-block;color:#e5484d;font-size:12px;filter:drop-shadow(0 1px 2px rgba(229,72,77,.35));animation:hbeat 2.6s var(--e) infinite;transform-origin:center}
 .tabbar div svg{width:22px;height:22px}
 .thumb svg{width:24px;height:24px}
 .input .ic svg{width:18px;height:18px}
@@ -541,6 +561,7 @@ textarea.dta:focus{border-color:var(--navy2);box-shadow:0 0 0 4px rgba(74,61,153
  .seg button svg{width:12px;height:12px}
 }
 </style></head><body>
+<div id="boot"><i class="bbl b1"></i><i class="bbl b2"></i><i class="bbl b3"></i><div class="bin"><div class="bmark">⚜</div><b>كشافة مارمينا وأبي سيفين</b><span>شبرا الخيمة</span><div class="bbar"><i></i></div></div></div>
 <div class="toast" id="toast"></div>
 <!-- 01 login -->
 <section class="page" id="pg-login"><div class="screen">
@@ -926,6 +947,9 @@ $('#print-btn').addEventListener('click',()=>window.print());
 let toastT=null;
 function toast(m){const t=$('#toast');t.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.2l2.4 2.4 4.6-4.9"/></svg><span></span>';t.querySelector('span').textContent=m;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2500)}
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+$$('.screen').forEach(s=>{if(!s.querySelector('.madeby')){const f=document.createElement('div');f.className='madeby';f.innerHTML='Made with <span class="hb">❤️</span> by Abanoub Nassif';s.appendChild(f)}});
+{const dm=document.querySelector('.dmain');if(dm&&!dm.querySelector('.dmadeby')){const f=document.createElement('div');f.className='dmadeby';f.innerHTML='Made with <span class="hb">❤️</span> by Abanoub Nassif';dm.appendChild(f)}}
+{const boot=document.getElementById('boot');const hideBoot=()=>{if(!boot||boot.classList.contains('off'))return;boot.classList.add('off');setTimeout(()=>boot.remove(),650)};if(document.readyState==='complete')setTimeout(hideBoot,200);else window.addEventListener('load',()=>setTimeout(hideBoot,200));setTimeout(hideBoot,7000)}
 drawQRs();renderAll();
 
 
