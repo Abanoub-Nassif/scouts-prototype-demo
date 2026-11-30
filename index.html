@@ -60,10 +60,11 @@ h3{font-size:14.5px;font-weight:700;color:var(--navy);line-height:1.5}.meta{font
 .sec-title{display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:800;color:var(--navy)}
 .more{border:1px solid rgba(45,37,99,.12);background:rgba(255,255,255,.75);color:var(--navy);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;cursor:pointer;font-family:inherit;box-shadow:0 4px 10px rgba(45,37,99,.08);transition:transform .2s var(--e),background .2s}
 .more:active{transform:scale(.88)}
-.tabbar{position:fixed;bottom:14px;left:max(14px,calc(50% - 230px));right:max(14px,calc(50% - 230px));height:64px;border-radius:22px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px);box-shadow:0 10px 28px rgba(45,37,99,.16);display:flex;justify-content:space-around;align-items:center;z-index:20}
-.tabbar div{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--muted);cursor:pointer;padding:7px 12px;border-radius:15px;transition:color .25s,background .25s,transform .2s var(--e)}
+.tabbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:min(430px,calc(100% - 28px));height:66px;border-radius:24px;background:rgba(255,255,255,.9);backdrop-filter:blur(16px);box-shadow:0 14px 34px rgba(45,37,99,.18),0 2px 8px rgba(45,37,99,.08);display:flex;padding:6px;z-index:20}
+.tab-ind{position:absolute;top:6px;bottom:6px;left:0;width:0;border-radius:18px;background:linear-gradient(150deg,rgba(74,61,153,.18),rgba(74,61,153,.09));box-shadow:0 5px 16px rgba(74,61,153,.2),inset 0 0 0 1px rgba(74,61,153,.1);transition:left .34s var(--e),width .34s var(--e);pointer-events:none}
+.tabbar div{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:10px;color:var(--muted);cursor:pointer;border-radius:18px;transition:color .25s,transform .2s var(--e)}
 .tabbar div:active{transform:scale(.9)}
-.tabbar .on{color:var(--navy);font-weight:700;background:rgba(45,37,99,.06)}
+.tabbar .on{color:var(--navy2);font-weight:800}
 .tabbar .on svg{animation:pop .45s var(--e)}
 @keyframes pop{0%{transform:translateY(4px) scale(.85)}60%{transform:translateY(-3px) scale(1.08)}100%{transform:none}}
 .player{background:linear-gradient(140deg,var(--navy2),var(--navy));color:#fff;border-radius:22px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:0 14px 30px rgba(45,37,99,.22)}
@@ -784,7 +785,9 @@ function applyHash(){let h=(location.hash||'').replace('#','');let id=null;if(h.
 window.addEventListener('popstate',applyHash);
 document.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g){go(g.dataset.go);return}const b=e.target.closest('[data-back]');if(b)back()});
 const TABS=[['home','الرئيسية','<path d="M3 11l9-8 9 8M5 10v10h14V10"/>'],['news','الأخبار','<path d="M4 5h14v14H6a2 2 0 01-2-2zM8 9h6M8 13h6"/>'],['library','المكتبة','<path d="M4 5h5v15H4zM11 5h5v15h-5zM18 6l3 1-4 13-3-1"/>'],['profile','حسابي','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
-function renderTabs(){$$('.tabbar').forEach(tb=>{const act=tb.dataset.tabs;tb.innerHTML=TABS.map(([k,t,ic])=>`<div class="${k===act?'on':''}" data-go="${k}"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></i>${t}</div>`).join('')})}
+let lastTabIdx;
+function tabIndSet(ind,el,noAnim){if(noAnim)ind.style.transition='none';ind.style.left=el.offsetLeft+'px';ind.style.width=el.offsetWidth+'px';if(noAnim)requestAnimationFrame(()=>{ind.style.transition=''})}
+function renderTabs(){const vis=document.querySelector('.page.show .tabbar');$$('.tabbar').forEach(tb=>{const act=tb.dataset.tabs;tb.innerHTML='<span class="tab-ind"></span>'+TABS.map(([k,t,ic])=>`<div class="${k===act?'on':''}" data-go="${k}"><i><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic}</svg></i>${t}</div>`).join('');const ind=tb.querySelector('.tab-ind'),on=tb.querySelector('div.on'),tabs=[...tb.querySelectorAll('div[data-go]')],ni=tabs.indexOf(on);if(tb===vis){if(lastTabIdx!==undefined&&lastTabIdx!==ni&&tabs[lastTabIdx]){tabIndSet(ind,tabs[lastTabIdx],true);requestAnimationFrame(()=>requestAnimationFrame(()=>tabIndSet(ind,on,false)))}else tabIndSet(ind,on,true);lastTabIdx=ni}else tabIndSet(ind,on,true)})}
 NEWS.forEach((n,i)=>{n.id='n'+(i+1);if(i<2)n.pin=1});
 function newsCard(n){return `<div class="card row"><div class="thumb">${icon(n.ic)}</div><div><span class="tag">${SNAME[n.s]}</span><h3>${n.t}</h3><div class="meta">${n.w}</div></div></div>`}
 const KIND={pdf:'PDF',video:'فيديو',audio:'صوت'};
@@ -1011,6 +1014,7 @@ $d('#mf-save').addEventListener('click',saveMember);
 $d('#post-send').addEventListener('click',sendPost);
 $d('#post-type').addEventListener('click',e=>{const b=e.target.closest('button[data-t]');if(b)setPostType(b.dataset.t)});
 window.addEventListener('resize',()=>{const mp=$d('#modal-post');if(mp&&mp.classList.contains('show'))segIndPos()});
+window.addEventListener('resize',()=>{const tb=document.querySelector('.page.show .tabbar');if(!tb)return;const ind=tb.querySelector('.tab-ind'),on=tb.querySelector('div.on');if(ind&&on){ind.style.transition='none';ind.style.left=on.offsetLeft+'px';ind.style.width=on.offsetWidth+'px';requestAnimationFrame(()=>{ind.style.transition=''})}});
 $d('#post-drop').addEventListener('click',()=>$d('#post-file').click());
 $d('#post-file').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(postType==='file'&&f.type!=='application/pdf'){toast('اختار ملف PDF بس');e.target.value='';return}if(postType==='video'&&f.type.indexOf('video/')!==0){toast('اختار ملف فيديو بس');e.target.value='';return}if(postType==='audio'&&f.type.indexOf('audio/')!==0){toast('اختار ملف صوتي بس');e.target.value='';return}postFile=f.name;postObj=f;if(postType==='audio'){recDur=0;recShow(f);if(!$d('#post-title').value.trim())$d('#post-title').value=f.name.replace(/\.[^.]+$/,'');return}$d('#post-file-name').textContent=f.name;if(!$d('#post-title').value.trim())$d('#post-title').value=f.name.replace(/\.[^.]+$/,'')});
 $d('#mem-search').addEventListener('input',renderMembers);
